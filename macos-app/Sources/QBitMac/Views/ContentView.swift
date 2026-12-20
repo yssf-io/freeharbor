@@ -20,7 +20,8 @@ struct ContentView: View {
             SidebarView(selection: $sidebarSelection)
         } detail: {
             detailContent
-                .navigationTitle(contentTitle)
+                .navigationTitle("FreeHarbor")
+                .navigationSubtitle(contentTitle)
                 .toolbar {
                     ToolbarItemGroup(placement: .primaryAction) {
                         if isExplore {
@@ -83,7 +84,7 @@ struct ContentView: View {
                 torrentPendingDeletion = nil
             }
         } message: { torrent in
-            Text("“\(torrent.name)” will be removed from qBittorrent. Its downloaded files will be kept.")
+            Text("“\(torrent.name)” will be removed from FreeHarbor. Its downloaded files will be kept.")
         }
         .confirmationDialog(
             "Delete Torrent and Files?",

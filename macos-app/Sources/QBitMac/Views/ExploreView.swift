@@ -250,7 +250,7 @@ private struct CatalogCard: View {
                 .buttonStyle(.borderedProminent)
                 .tint(isAdded ? Color(nsColor: .systemGreen) : .accentColor)
                 .disabled(isAdding || (isAdded && !canSelect))
-                .help(isAdded ? "Show in All Transfers" : "Add to qBittorrent")
+                .help(isAdded ? "Show in All Transfers" : "Add to FreeHarbor")
             }
         }
         .padding(16)

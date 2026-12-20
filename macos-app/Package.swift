@@ -3,14 +3,14 @@
 import PackageDescription
 
 let package = Package(
-    name: "QBitMac",
+    name: "FreeHarbor",
     platforms: [
         .macOS(.v14)
     ],
     products: [
         .library(name: "QBitAPI", targets: ["QBitAPI"]),
         .library(name: "QBitMacCore", targets: ["QBitMacCore"]),
-        .executable(name: "QBitMac", targets: ["QBitMac"])
+        .executable(name: "FreeHarbor", targets: ["QBitMac"])
     ],
     targets: [
         .target(name: "QBitAPI"),

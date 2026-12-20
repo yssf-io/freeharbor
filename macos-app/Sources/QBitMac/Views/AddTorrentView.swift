@@ -88,7 +88,7 @@ struct AddTorrentView: View {
                 Section("Options") {
                     LabeledContent("Save path") {
                         HStack {
-                            TextField("Engine default", text: $savePath)
+                            TextField(model.preferences?.savePath ?? "~/Downloads", text: $savePath)
                             Button("Choose…", action: chooseSavePath)
                         }
                     }

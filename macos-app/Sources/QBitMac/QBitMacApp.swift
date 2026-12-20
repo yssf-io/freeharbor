@@ -11,9 +11,10 @@ struct QBitMacApp: App {
     @StateObject private var model = AppState()
     @State private var openEvent: ExternalOpenEvent?
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
+    @Environment(\.openWindow) private var openWindow
 
     var body: some Scene {
-        WindowGroup("QBitMac") {
+        WindowGroup("FreeHarbor") {
             ContentView(openEvent: $openEvent)
                 .environmentObject(model)
                 .onAppear {
@@ -27,6 +28,18 @@ struct QBitMacApp: App {
         .defaultSize(width: 1_180, height: 720)
         .windowToolbarStyle(.unified)
         .handlesExternalEvents(matching: [])
+        .commands {
+            CommandGroup(replacing: .appInfo) {
+                Button("About FreeHarbor") {
+                    openWindow(id: AboutView.windowID)
+                }
+            }
+        }
+
+        Window("About FreeHarbor", id: AboutView.windowID) {
+            AboutView()
+        }
+        .windowResizability(.contentSize)
 
         Settings {
             SettingsView()
@@ -44,6 +57,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationWillFinishLaunching(_ notification: Notification) {
         // SwiftPM executables have no Info.plist and otherwise default to an accessory app.
         NSApplication.shared.setActivationPolicy(.regular)
+        if Bundle.main.bundleURL.pathExtension != "app" {
+            NSApplication.shared.applicationIconImage = AppIconProvider.image
+        }
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {

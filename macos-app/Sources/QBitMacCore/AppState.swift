@@ -414,7 +414,7 @@ public enum AppStateError: Error, LocalizedError {
     public var errorDescription: String? {
         switch self {
         case .notConnected:
-            "The qBittorrent server is not connected yet. Try again when the status changes to Connected."
+            "FreeHarbor's local engine is not connected yet. Try again when the status changes to Connected."
         case .emptyTorrentSource:
             "Enter a magnet link or torrent URL, or choose a .torrent file."
         case .invalidCatalogURL:

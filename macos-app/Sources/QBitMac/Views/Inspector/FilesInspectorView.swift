@@ -14,7 +14,7 @@ struct FilesInspectorView: View {
             InspectorEmptyView(
                 title: "No file information",
                 systemImage: "doc.questionmark",
-                description: "The file tree becomes available after qBittorrent downloads the torrent metadata."
+                description: "The file tree becomes available after FreeHarbor downloads the torrent metadata."
             )
         }
         else {

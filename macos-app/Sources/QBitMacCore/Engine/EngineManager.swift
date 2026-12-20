@@ -66,10 +66,38 @@ public final class EngineManager {
                 appropriateFor: nil,
                 create: true
             )
-            self.profileURL = applicationSupport.appendingPathComponent("QBitMac/qbt-profile", isDirectory: true)
+            let freeHarborProfile = applicationSupport.appendingPathComponent("FreeHarbor/qbt-profile", isDirectory: true)
+            let legacyProfile = applicationSupport.appendingPathComponent("QBitMac/qbt-profile", isDirectory: true)
+            Self.migrateLegacyProfileIfNeeded(from: legacyProfile, to: freeHarborProfile, fileManager: fileManager)
+            self.profileURL = freeHarborProfile
         }
         self.locator = locator
         self.fileManager = fileManager
+    }
+
+    @discardableResult
+    public static func migrateLegacyProfileIfNeeded(
+        from legacyProfileURL: URL,
+        to targetProfileURL: URL,
+        fileManager: FileManager = .default
+    ) -> Bool {
+        guard !fileManager.fileExists(atPath: targetProfileURL.path),
+              fileManager.fileExists(atPath: legacyProfileURL.path)
+        else {
+            return false
+        }
+        do {
+            try fileManager.createDirectory(
+                at: targetProfileURL.deletingLastPathComponent(),
+                withIntermediateDirectories: true
+            )
+            try fileManager.moveItem(at: legacyProfileURL, to: targetProfileURL)
+            try? fileManager.removeItem(at: targetProfileURL.appendingPathComponent("native-engine.pid"))
+            return true
+        }
+        catch {
+            return false
+        }
     }
 
     public var isRunning: Bool {
@@ -207,10 +235,34 @@ public final class EngineManager {
     }
 
     private func prepareProfile() throws {
+        try Self.prepareProfileConfiguration(
+            at: profileURL,
+            defaultSavePath: defaultDownloadsPath(),
+            fileManager: fileManager
+        )
+    }
+
+    private func defaultDownloadsPath() -> String {
+        if let downloads = fileManager.urls(for: .downloadsDirectory, in: .userDomainMask).first {
+            return downloads.path
+        }
+        return fileManager.homeDirectoryForCurrentUser
+            .appendingPathComponent("Downloads", isDirectory: true)
+            .path
+    }
+
+    public static func prepareProfileConfiguration(
+        at profileURL: URL,
+        defaultSavePath: String,
+        fileManager: FileManager = .default
+    ) throws {
         let configDirectory = profileURL.appendingPathComponent("qBittorrent/config", isDirectory: true)
         try fileManager.createDirectory(at: configDirectory, withIntermediateDirectories: true)
         let configURL = configDirectory.appendingPathComponent("qBittorrent.ini")
         let defaults = """
+        [BitTorrent]
+        Session\\DefaultSavePath=\(defaultSavePath)
+
         [WebUI]
         Address=127.0.0.1
         LocalHostAuth=true
@@ -222,6 +274,9 @@ public final class EngineManager {
         }
         else {
             var contents = try String(contentsOf: configURL, encoding: .utf8)
+            if shouldApplyDefaultSavePath(in: contents, profileURL: profileURL) {
+                contents = setting("Session\\DefaultSavePath", to: defaultSavePath, group: "BitTorrent", in: contents)
+            }
             contents = setting("Address", to: "127.0.0.1", group: "WebUI", in: contents)
             contents = setting("LocalHostAuth", to: "true", group: "WebUI", in: contents)
             contents = setting("UseUPnP", to: "false", group: "WebUI", in: contents)
@@ -229,7 +284,42 @@ public final class EngineManager {
         }
     }
 
-    private func setting(_ key: String, to value: String, group: String, in contents: String) -> String {
+    private static func shouldApplyDefaultSavePath(in contents: String, profileURL: URL) -> Bool {
+        guard let rawValue = value(forKey: "Session\\DefaultSavePath", group: "BitTorrent", in: contents) else {
+            return true
+        }
+        let normalized = rawValue
+            .trimmingCharacters(in: CharacterSet(charactersIn: "\" "))
+            .replacingOccurrences(of: "/+$", with: "", options: .regularExpression)
+        if normalized.isEmpty {
+            return true
+        }
+        let profileDownloads = profileURL
+            .appendingPathComponent("qBittorrent/downloads", isDirectory: true)
+            .standardizedFileURL
+            .path
+        if normalized == profileDownloads {
+            return true
+        }
+        return normalized.hasSuffix("/QBitMac/qbt-profile/qBittorrent/downloads")
+            || normalized.hasSuffix("/FreeHarbor/qbt-profile/qBittorrent/downloads")
+    }
+
+    private static func value(forKey key: String, group: String, in contents: String) -> String? {
+        let lines = contents.components(separatedBy: .newlines)
+        let header = "[\(group)]"
+        guard let groupStart = lines.firstIndex(of: header) else {
+            return nil
+        }
+        let groupEnd = lines[(groupStart + 1)...].firstIndex(where: { $0.hasPrefix("[") && $0.hasSuffix("]") }) ?? lines.endIndex
+        let prefix = "\(key)="
+        guard let line = lines[(groupStart + 1)..<groupEnd].first(where: { $0.hasPrefix(prefix) }) else {
+            return nil
+        }
+        return String(line.dropFirst(prefix.count))
+    }
+
+    private static func setting(_ key: String, to value: String, group: String, in contents: String) -> String {
         var lines = contents.components(separatedBy: .newlines)
         let entry = "\(key)=\(value)"
         let header = "[\(group)]"

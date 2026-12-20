@@ -19,7 +19,7 @@ public actor QBitAPIClient {
             configuration.httpCookieAcceptPolicy = .always
             configuration.timeoutIntervalForRequest = 10
             configuration.timeoutIntervalForResource = 30
-            configuration.httpAdditionalHeaders = ["User-Agent": "QBitMac/1.0"]
+            configuration.httpAdditionalHeaders = ["User-Agent": "FreeHarbor/1.0"]
             self.session = URLSession(configuration: configuration)
         }
     }
@@ -210,7 +210,7 @@ public actor QBitAPIClient {
     }
 
     private func postMultipart(path: String, fields: [String: String], file: MultipartFile) async throws -> Data {
-        let boundary = "QBitMac-\(UUID().uuidString)"
+        let boundary = "FreeHarbor-\(UUID().uuidString)"
         var body = Data()
         for (name, value) in fields.sorted(by: { $0.key < $1.key }) {
             body.appendUTF8("--\(boundary)\r\n")

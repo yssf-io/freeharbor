@@ -46,8 +46,9 @@ struct OverviewInspectorView: View {
                     .chartLegend(.hidden)
                     .chartYAxis {
                         AxisMarks(position: .leading) { value in
+                            let speed = value.as(Int64.self) ?? value.as(Double.self).map { Int64($0.rounded()) } ?? 0
                             AxisGridLine()
-                            AxisValueLabel(Format.bytes(value.as(Int64.self) ?? 0))
+                            AxisValueLabel(Format.speed(speed))
                         }
                     }
                     .frame(height: 150)

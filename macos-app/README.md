@@ -1,6 +1,6 @@
-# QBitMac
+# FreeHarbor
 
-A native macOS SwiftUI frontend for the local `qbittorrent-nox` WebAPI. All code in this directory is independent of the upstream C++/Qt sources.
+A native macOS SwiftUI frontend for the local `qbittorrent-nox` WebAPI (`org.freeharbor.FreeHarbor`, [freeharbor.org](https://freeharbor.org)). All code in this directory is independent of the upstream C++/Qt sources and is licensed under the GNU General Public License v2.0 or later (GPLv2+).
 
 ## Requirements
 
@@ -16,9 +16,15 @@ cd macos-app
 ./Scripts/run-app.sh
 ```
 
-This builds and opens `.build/QBitMac.app` with `magnet:` and `.torrent` associations. For rapid UI iteration, `swift run QBitMac` also works, but direct executables do not register Launch Services handlers. Use `./Scripts/run-app.sh release` for an optimized build.
+This builds and opens `.build/FreeHarbor.app` with `magnet:` and `.torrent` associations. For rapid UI iteration, `swift run FreeHarbor` also works, but direct executables do not register Launch Services handlers. Use `./Scripts/run-app.sh release` for an optimized build.
 
-The engine uses an isolated profile at `~/Library/Application Support/QBitMac/qbt-profile`, listens only on `127.0.0.1`, and chooses a free WebAPI port on every launch. Its one-session administrator password is read from engine output; it is never shown in the UI.
+To regenerate `Resources/AppIcon.png` and `Resources/AppIcon.icns` from the master artwork (`Resources/AppIconMaster.jpeg` or `Resources/AppIconMaster.png`):
+
+```sh
+./Scripts/generate-icon.swift
+```
+
+The engine uses an isolated profile at `~/Library/Application Support/FreeHarbor/qbt-profile` (automatically migrating an existing legacy `~/Library/Application Support/QBitMac/qbt-profile` on first launch if present), listens only on `127.0.0.1`, and chooses a free WebAPI port on every launch. Its one-session administrator password is read from engine output; it is never shown in the UI.
 
 Environment overrides for development:
 
@@ -70,4 +76,4 @@ The remote endpoint must return a document with this shape:
 }
 ```
 
-The default remote URL is a GitHub Raw placeholder intended to be replaced with a maintained catalog location. `infoHash` is optional but recommended: it lets Explore mark matching torrents as already added, even when they were added outside Explore or before an app restart. Magnet hashes and the persisted Explore history are used as fallbacks.
+The default remote URL (`https://freeharbor.org/catalog.json`) falls back to the bundled catalog when unreachable. `infoHash` is optional but recommended: it lets Explore mark matching torrents as already added, even when they were added outside Explore or before an app restart. Magnet hashes and the persisted Explore history are used as fallbacks.

@@ -22,7 +22,7 @@ public enum CatalogServiceError: Error, LocalizedError {
 
 public struct CatalogService {
     public static let defaultRemoteURL = URL(
-        string: "https://raw.githubusercontent.com/qbittorrent/QBitMac/main/macos-app/Resources/catalog.json"
+        string: "https://freeharbor.org/catalog.json"
     )!
 
     private let remoteURL: URL
@@ -45,7 +45,7 @@ public struct CatalogService {
             configuration.timeoutIntervalForResource = 15
             configuration.httpAdditionalHeaders = [
                 "Accept": "application/json",
-                "User-Agent": "QBitMac/0.3"
+                "User-Agent": "FreeHarbor/0.3"
             ]
             self.session = URLSession(configuration: configuration)
         }
