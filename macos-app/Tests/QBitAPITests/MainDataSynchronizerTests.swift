@@ -12,6 +12,7 @@ final class MainDataSynchronizerTests: XCTestCase {
             "abc": {
               "infohash_v1": "ABC",
               "infohash_v2": "DEF",
+              "magnet_uri": "magnet:?xt=urn:btih:ABC&dn=Ubuntu",
               "name": "Ubuntu",
               "state": "downloading",
               "size": 5000,
@@ -55,6 +56,7 @@ final class MainDataSynchronizerTests: XCTestCase {
         XCTAssertEqual(torrent.name, "Ubuntu")
         XCTAssertEqual(torrent.infoHashV1, "ABC")
         XCTAssertEqual(torrent.infoHashV2, "DEF")
+        XCTAssertEqual(torrent.magnetURI, "magnet:?xt=urn:btih:ABC&dn=Ubuntu")
         XCTAssertEqual(torrent.size, 5000)
         XCTAssertEqual(torrent.totalSize, 6000)
         XCTAssertEqual(torrent.progress, 0.5)

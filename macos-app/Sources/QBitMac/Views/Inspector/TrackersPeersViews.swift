@@ -76,6 +76,9 @@ struct PeersInspectorView: View {
                                 .foregroundStyle(.secondary)
                         }
                         Spacer()
+                        Text(peer.progress >= 1 ? "Seed" : "Peer")
+                            .font(.caption2.weight(.medium))
+                            .foregroundStyle(peer.progress >= 1 ? Color(nsColor: .systemGreen) : .secondary)
                         Text("\(Int(peer.progress * 100))%")
                             .font(.caption.monospacedDigit())
                     }

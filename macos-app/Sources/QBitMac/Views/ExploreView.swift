@@ -2,6 +2,7 @@ import QBitMacCore
 import SwiftUI
 
 struct ExploreView: View {
+    let onSelectTorrent: (String) -> Void
     @EnvironmentObject private var model: AppState
     @State private var searchText = ""
     @State private var selectedCategory = "All"
@@ -40,8 +41,25 @@ struct ExploreView: View {
                         }
                     }
                     .frame(width: 150)
-                    Toggle("Needs seeds", isOn: $needsSeedsOnly)
-                        .toggleStyle(.checkbox)
+                    Button {
+                        needsSeedsOnly.toggle()
+                    } label: {
+                        Label("Needs seeds", systemImage: "leaf.fill")
+                            .font(.caption.weight(.medium))
+                            .foregroundStyle(needsSeedsOnly ? Color(nsColor: .systemOrange) : .secondary)
+                            .padding(.horizontal, 11)
+                            .padding(.vertical, 6)
+                            .background(
+                                needsSeedsOnly ? Color(nsColor: .systemOrange).opacity(0.16) : Color(nsColor: .quaternaryLabelColor),
+                                in: Capsule()
+                            )
+                            .overlay {
+                                Capsule()
+                                    .stroke(needsSeedsOnly ? Color(nsColor: .systemOrange).opacity(0.45) : .clear)
+                            }
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(needsSeedsOnly ? .isSelected : [])
                 }
 
                 if let actionError {
@@ -77,7 +95,13 @@ struct ExploreView: View {
                                 entry: entry,
                                 isAdding: addingIDs.contains(entry.id),
                                 isAdded: model.isCatalogEntryPresent(entry),
-                                action: { add(entry) }
+                                canSelect: model.torrentHash(for: entry) != nil,
+                                action: { add(entry) },
+                                onSelect: {
+                                    if let hash = model.torrentHash(for: entry) {
+                                        onSelectTorrent(hash)
+                                    }
+                                }
                             )
                         }
                     }
@@ -87,14 +111,12 @@ struct ExploreView: View {
 
             Divider()
             HStack(spacing: 8) {
-                if let source = model.catalogSource {
-                    Text(source.rawValue)
-                }
+                Text(model.catalogSource == .remote ? "Remote catalog" : "Catalog")
+                Text("· \(filteredEntries.count == model.catalogEntries.count ? "\(model.catalogEntries.count)" : "\(filteredEntries.count) of \(model.catalogEntries.count)") entries")
                 if let notice = model.catalogNotice {
                     Text("· \(notice)")
                 }
                 Spacer()
-                Text("\(filteredEntries.count) entries")
             }
             .font(.caption)
             .foregroundStyle(.secondary)
@@ -161,7 +183,9 @@ private struct CatalogCard: View {
     let entry: CatalogEntry
     let isAdding: Bool
     let isAdded: Bool
+    let canSelect: Bool
     let action: () -> Void
+    let onSelect: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 11) {
@@ -209,7 +233,7 @@ private struct CatalogCard: View {
                     }
                 }
                 Spacer()
-                Button(action: action) {
+                Button(action: isAdded ? onSelect : action) {
                     if isAdding {
                         ProgressView()
                             .controlSize(.small)
@@ -224,7 +248,9 @@ private struct CatalogCard: View {
                     }
                 }
                 .buttonStyle(.borderedProminent)
-                .disabled(isAdding || isAdded)
+                .tint(isAdded ? Color(nsColor: .systemGreen) : .accentColor)
+                .disabled(isAdding || (isAdded && !canSelect))
+                .help(isAdded ? "Show in All Transfers" : "Add to qBittorrent")
             }
         }
         .padding(16)

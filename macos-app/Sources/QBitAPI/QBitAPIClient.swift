@@ -120,6 +120,10 @@ public actor QBitAPIClient {
         _ = try await postForm("api/v2/torrents/start", fields: ["hashes": hashes.joined(separator: "|")])
     }
 
+    public func recheckTorrents(hashes: [String]) async throws {
+        _ = try await postForm("api/v2/torrents/recheck", fields: ["hashes": hashes.joined(separator: "|")])
+    }
+
     public func deleteTorrents(hashes: [String], deleteFiles: Bool = false) async throws {
         _ = try await postForm(
             "api/v2/torrents/delete",

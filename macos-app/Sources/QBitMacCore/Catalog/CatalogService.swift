@@ -51,6 +51,10 @@ public struct CatalogService {
         }
     }
 
+    public func loadBundledCatalog() throws -> CatalogLoadResult {
+        CatalogLoadResult(entries: try loadBundledEntries(), source: .bundled, notice: nil)
+    }
+
     public func loadCatalog() async throws -> CatalogLoadResult {
         do {
             let entries = try await fetchRemoteEntries()

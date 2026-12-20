@@ -13,6 +13,7 @@ struct ContentView: View {
     @State private var queuedAddRequests: [AddTorrentRequest] = []
     @State private var isDropTargeted = false
     @State private var torrentPendingDeletion: Torrent?
+    @State private var torrentPendingFileDeletion: Torrent?
 
     var body: some View {
         NavigationSplitView {
@@ -78,15 +79,27 @@ struct ContentView: View {
                 Task { await model.delete(torrent, deleteFiles: false) }
                 torrentPendingDeletion = nil
             }
-            Button("Delete Torrent and Files", role: .destructive) {
-                Task { await model.delete(torrent, deleteFiles: true) }
-                torrentPendingDeletion = nil
-            }
             Button("Cancel", role: .cancel) {
                 torrentPendingDeletion = nil
             }
         } message: { torrent in
-            Text("“\(torrent.name)” will be removed from qBittorrent. Choose whether to keep its downloaded files.")
+            Text("“\(torrent.name)” will be removed from qBittorrent. Its downloaded files will be kept.")
+        }
+        .confirmationDialog(
+            "Delete Torrent and Files?",
+            isPresented: fileDeletionPresented,
+            titleVisibility: .visible,
+            presenting: torrentPendingFileDeletion
+        ) { torrent in
+            Button("Delete Torrent and Files", role: .destructive) {
+                Task { await model.delete(torrent, deleteFiles: true) }
+                torrentPendingFileDeletion = nil
+            }
+            Button("Cancel", role: .cancel) {
+                torrentPendingFileDeletion = nil
+            }
+        } message: { torrent in
+            Text("“\(torrent.name)” and all of its downloaded content will be permanently deleted. This cannot be undone.")
         }
         .onChange(of: sidebarSelection) { _, _ in
             selectedHash = nil
@@ -108,7 +121,11 @@ struct ContentView: View {
     @ViewBuilder
     private var detailContent: some View {
         if isExplore {
-            ExploreView()
+            ExploreView(onSelectTorrent: { hash in
+                sidebarSelection = .status(.all)
+                selectedHash = hash
+                showInspector = true
+            })
         }
         else {
             VStack(spacing: 0) {
@@ -128,9 +145,11 @@ struct ContentView: View {
                 }
                 else {
                     List(filteredTorrents, selection: $selectedHash) { torrent in
-                        TorrentRowView(torrent: torrent) {
-                            torrentPendingDeletion = torrent
-                        }
+                        TorrentRowView(
+                            torrent: torrent,
+                            onDelete: { torrentPendingDeletion = torrent },
+                            onDeleteFiles: { torrentPendingFileDeletion = torrent }
+                        )
                         .tag(torrent.hash)
                         .listRowSeparator(.hidden)
                         .listRowInsets(EdgeInsets(top: 4, leading: 18, bottom: 4, trailing: 18))
@@ -233,6 +252,13 @@ struct ContentView: View {
         Binding(
             get: { torrentPendingDeletion != nil },
             set: { if !$0 { torrentPendingDeletion = nil } }
+        )
+    }
+
+    private var fileDeletionPresented: Binding<Bool> {
+        Binding(
+            get: { torrentPendingFileDeletion != nil },
+            set: { if !$0 { torrentPendingFileDeletion = nil } }
         )
     }
 

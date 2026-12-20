@@ -4,6 +4,7 @@ public struct Torrent: Hashable, Identifiable, Sendable {
     public let hash: String
     public var infoHashV1: String?
     public var infoHashV2: String?
+    public var magnetURI: String
     public var name: String
     public var state: String
     public var size: Int64
@@ -33,6 +34,7 @@ public struct Torrent: Hashable, Identifiable, Sendable {
         self.hash = hash
         infoHashV1 = patch.infoHashV1
         infoHashV2 = patch.infoHashV2
+        magnetURI = patch.magnetURI ?? ""
         name = patch.name ?? hash
         state = patch.state ?? "unknown"
         size = patch.size ?? 0
@@ -56,6 +58,7 @@ public struct Torrent: Hashable, Identifiable, Sendable {
     mutating func apply(_ patch: TorrentPatch) {
         infoHashV1 = patch.infoHashV1 ?? infoHashV1
         infoHashV2 = patch.infoHashV2 ?? infoHashV2
+        magnetURI = patch.magnetURI ?? magnetURI
         name = patch.name ?? name
         state = patch.state ?? state
         size = patch.size ?? size
@@ -88,6 +91,7 @@ public struct Torrent: Hashable, Identifiable, Sendable {
 struct TorrentPatch: Decodable {
     let infoHashV1: String?
     let infoHashV2: String?
+    let magnetURI: String?
     let name: String?
     let state: String?
     let size: Int64?
@@ -111,6 +115,7 @@ struct TorrentPatch: Decodable {
         case name, state, size, progress, eta, ratio, category, tags
         case infoHashV1 = "infohash_v1"
         case infoHashV2 = "infohash_v2"
+        case magnetURI = "magnet_uri"
         case totalSize = "total_size"
         case downloadSpeed = "dlspeed"
         case uploadSpeed = "upspeed"

@@ -31,6 +31,14 @@ final class CatalogServiceTests: XCTestCase {
         XCTAssertNotNil(result.notice)
     }
 
+    func testDirectBundledLoadHasNoRemoteFailureNotice() throws {
+        let service = CatalogService(bundledURL: bundledURL)
+        let result = try service.loadBundledCatalog()
+        XCTAssertEqual(result.source, .bundled)
+        XCTAssertEqual(result.entries.count, 7)
+        XCTAssertNil(result.notice)
+    }
+
     func testRemoteCatalogIsUsedWhenValid() async throws {
         let configuration = URLSessionConfiguration.ephemeral
         configuration.protocolClasses = [CatalogStubURLProtocol.self]

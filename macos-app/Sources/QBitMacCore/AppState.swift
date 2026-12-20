@@ -42,6 +42,8 @@ public final class AppState: ObservableObject {
     private var engine: EngineManager?
     private let userDefaults: UserDefaults
     private var catalogGeneration = 0
+    private var pendingCatalogIDs: Set<String> = []
+    private var hasReceivedMainData = false
     private var speedSamples: [String: [SpeedSample]] = [:]
     private var client: QBitAPIClient?
     private var pollingTask: Task<Void, Never>?
@@ -109,6 +111,8 @@ public final class AppState: ObservableObject {
         tags = []
         preferences = nil
         speedSamples = [:]
+        pendingCatalogIDs = []
+        hasReceivedMainData = false
     }
 
     public func addTorrent(
@@ -165,11 +169,18 @@ public final class AppState: ObservableObject {
         let remoteURL = URL(string: catalogRemoteURLString) ?? CatalogService.defaultRemoteURL
         let service = CatalogService(remoteURL: remoteURL)
         do {
-            let result = try await service.loadCatalog()
+            let result: CatalogLoadResult
+            if catalogRemoteURLString == CatalogService.defaultRemoteURL.absoluteString {
+                result = try service.loadBundledCatalog()
+            }
+            else {
+                result = try await service.loadCatalog()
+            }
             guard generation == catalogGeneration else {
                 return
             }
             catalogEntries = result.entries
+            pendingCatalogIDs.formIntersection(result.entries.map(\.id))
             catalogSource = result.source
             catalogNotice = result.notice
         }
@@ -204,17 +215,25 @@ public final class AppState: ObservableObject {
             tags: entry.tags + ["Explore"]
         )
         addedCatalogIDs.insert(entry.id)
+        pendingCatalogIDs.insert(entry.id)
         userDefaults.set(addedCatalogIDs.sorted(), forKey: "AddedCatalogIDs")
     }
 
     public func isCatalogEntryPresent(_ entry: CatalogEntry) -> Bool {
-        if addedCatalogIDs.contains(entry.id) {
+        if torrentHash(for: entry) != nil || pendingCatalogIDs.contains(entry.id) {
             return true
         }
-        var hashes = Set(torrents.map(\.hash))
-        hashes.formUnion(torrents.compactMap(\.infoHashV1))
-        hashes.formUnion(torrents.compactMap(\.infoHashV2))
-        return CatalogPresence.contains(entry, in: hashes)
+        if entry.normalizedInfoHash != nil, hasReceivedMainData {
+            return false
+        }
+        return addedCatalogIDs.contains(entry.id)
+    }
+
+    public func torrentHash(for entry: CatalogEntry) -> String? {
+        torrents.first { torrent in
+            let hashes = Set([torrent.hash, torrent.infoHashV1, torrent.infoHashV2].compactMap { $0 })
+            return CatalogPresence.contains(entry, in: hashes)
+        }?.hash
     }
 
     public func refreshPreferences() async throws {
@@ -271,6 +290,20 @@ public final class AppState: ObservableObject {
             else {
                 try await client.startTorrents(hashes: [torrent.hash])
             }
+            lastError = nil
+        }
+        catch {
+            lastError = error.localizedDescription
+        }
+    }
+
+    public func forceRecheck(_ torrent: Torrent) async {
+        guard let client else {
+            lastError = AppStateError.notConnected.localizedDescription
+            return
+        }
+        do {
+            try await client.recheckTorrents(hashes: [torrent.hash])
             lastError = nil
         }
         catch {
@@ -354,6 +387,10 @@ public final class AppState: ObservableObject {
         serverState = snapshot.serverState
         categories = snapshot.categories.values.sorted { $0.name < $1.name }
         tags = snapshot.tags
+        hasReceivedMainData = true
+        for entry in catalogEntries where torrentHash(for: entry) != nil {
+            pendingCatalogIDs.remove(entry.id)
+        }
 
         let now = Date.now
         let activeHashes = Set(snapshot.torrents.keys)

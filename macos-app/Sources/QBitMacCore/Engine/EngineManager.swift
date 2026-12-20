@@ -56,6 +56,9 @@ public final class EngineManager {
         if let profileURL {
             self.profileURL = profileURL
         }
+        else if let profileOverride = ProcessInfo.processInfo.environment["QBT_PROFILE_PATH"], !profileOverride.isEmpty {
+            self.profileURL = URL(fileURLWithPath: profileOverride, isDirectory: true)
+        }
         else {
             let applicationSupport = try fileManager.url(
                 for: .applicationSupportDirectory,

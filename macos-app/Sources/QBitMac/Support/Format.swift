@@ -1,4 +1,5 @@
 import Foundation
+import QBitMacCore
 
 @MainActor
 enum Format {
@@ -15,7 +16,7 @@ enum Format {
     }
 
     static func speed(_ value: Int64) -> String {
-        "\(bytes(value))/s"
+        SpeedFormatter.string(fromBytesPerSecond: value)
     }
 
     static func eta(_ value: Int64) -> String {
@@ -38,7 +39,7 @@ enum Format {
         case "queuedDL": "Queued"
         case "stoppedDL", "pausedDL": "Paused"
         case "uploading", "forcedUP": "Seeding"
-        case "stalledUP": "Seeding"
+        case "stalledUP": "Seeding · Idle"
         case "queuedUP": "Queued to seed"
         case "stoppedUP", "pausedUP": "Completed"
         case "checkingDL", "checkingUP", "checkingResumeData": "Checking"

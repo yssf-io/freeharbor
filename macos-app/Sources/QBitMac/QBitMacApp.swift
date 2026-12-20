@@ -59,6 +59,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         !sender.windows.contains { $0.isVisible && $0.canBecomeMain }
     }
 
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
+        true
+    }
+
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
         guard let model, !isTerminating else {
             return isTerminating ? .terminateLater : .terminateNow

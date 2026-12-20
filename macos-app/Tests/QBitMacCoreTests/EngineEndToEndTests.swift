@@ -36,6 +36,7 @@ final class EngineEndToEndTests: XCTestCase {
             let addedTorrent = try XCTUnwrap(torrent)
             XCTAssertTrue(addedTorrent.isStopped, "Unexpected state after stopped add: \(addedTorrent.state)")
             XCTAssertNotNil(addedTorrent.infoHashV1)
+            XCTAssertTrue(addedTorrent.magnetURI.hasPrefix("magnet:"))
             XCTAssertEqual(addedTorrent.savePath, profile.path)
 
             let files = try await client.torrentFiles(hash: addedTorrent.hash)
@@ -51,6 +52,7 @@ final class EngineEndToEndTests: XCTestCase {
             XCTAssertGreaterThan(deltaPeers.rid, fullPeers.rid)
             XCTAssertTrue(deltaPeers.peers.isEmpty)
 
+            try await client.recheckTorrents(hashes: [addedTorrent.hash])
             try await client.startTorrents(hashes: [addedTorrent.hash])
             try await client.stopTorrents(hashes: [addedTorrent.hash])
             let preferences = try await client.preferences()

@@ -61,7 +61,9 @@ struct OverviewInspectorView: View {
                     MetricView(title: "Size", value: Format.bytes(torrent.size), icon: "internaldrive")
                     MetricView(title: "Remaining", value: Format.bytes(torrent.size - torrent.completed), icon: "clock")
                     MetricView(title: "Ratio", value: String(format: "%.2f", torrent.ratio), icon: "arrow.triangle.2.circlepath")
-                    MetricView(title: "Peers", value: "\(torrent.peerCount)", icon: "person.2")
+                    MetricView(title: "Seeds", value: "\(torrent.seeds)", icon: "person.2.fill")
+                    MetricView(title: "Peers", value: "\(torrent.leechers)", icon: "person")
+                    MetricView(title: "ETA", value: Format.eta(torrent.eta), icon: "clock")
                 }
 
                 Divider()

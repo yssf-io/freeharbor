@@ -24,6 +24,7 @@ Environment overrides for development:
 
 - `QBT_ENGINE_PATH`: absolute path to `qbittorrent-nox`
 - `QBT_QT_PLUGIN_PATH`: absolute path to Qt's plugin directory
+- `QBT_PROFILE_PATH`: absolute path to an isolated engine profile, useful for lifecycle testing
 
 ## Tests
 

@@ -37,6 +37,18 @@ final class CatalogPresenceTests: XCTestCase {
     }
 
     @MainActor
+    func testDefaultCatalogLoadsBundledWithoutRemoteFailureNotice() async {
+        let suiteName = "CatalogDefaultsTests-\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suiteName)!
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+        let state = AppState(userDefaults: defaults)
+        await state.loadCatalog()
+        XCTAssertEqual(state.catalogSource, .bundled)
+        XCTAssertEqual(state.catalogEntries.count, 7)
+        XCTAssertNil(state.catalogNotice)
+    }
+
+    @MainActor
     func testPersistedExploreAdditionIsPresentWithoutTorrentList() throws {
         let suiteName = "CatalogPresenceTests-\(UUID().uuidString)"
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))
