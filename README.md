@@ -2,6 +2,21 @@
 
 [![GitHub Actions CI Status](https://github.com/qbittorrent/qBittorrent/actions/workflows/ci_ubuntu.yaml/badge.svg)](https://github.com/qbittorrent/qBittorrent/actions)
 
+## Native macOS SwiftUI frontend
+
+This fork also includes a modern, native macOS frontend written in SwiftUI. It does not modify or replace the upstream C++/Qt BitTorrent engine. Instead, the app manages `qbittorrent-nox` and communicates with it through the local WebAPI v2. All frontend code is isolated in [`macos-app/`](macos-app/) so upstream engine updates remain easy to integrate.
+
+The macOS app includes native transfers and settings, magnet and `.torrent` handling, detailed torrent inspectors, and an **Explore** catalog of verified legal torrents with a bundled offline fallback.
+
+After building `qbittorrent-nox`, build and open the app on macOS 14 or later with:
+
+```sh
+cd macos-app
+./Scripts/run-app.sh
+```
+
+Use `./Scripts/run-app.sh release` for an optimized build. See the [macOS app README](macos-app/README.md) for engine requirements, architecture, catalog configuration, and tests.
+
 qBittorrent is a [BitTorrent] client programmed in C++ / Qt that uses
 [libtorrent] (sometimes called libtorrent-rasterbar) by Arvid Norberg.
 
