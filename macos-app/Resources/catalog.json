@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "arch-linux-2026-12-01",
+      "infoHash": "183b68f910ff6d73eaac7e06d65042324b09c413",
+      "title": "Arch Linux 2026.12.01",
+      "category": "Linux",
+      "sizeBytes": 1333084160,
+      "description": "The current official Arch Linux installation image for x86_64, with a simple, rolling-release base system built from the latest packages.",
+      "license": "GPL and other FOSS licenses",
+      "sourceUrl": "https://archlinux.org/releng/releases/2026.12.01/",
+      "magnetOrTorrentUrl": "magnet:?xt=urn:btih:183b68f910ff6d73eaac7e06d65042324b09c413&dn=archlinux-2026.12.01-x86_64.iso",
+      "tags": ["arch", "iso", "x86_64", "rolling-release"],
+      "needsSeeds": false
+    },
+    {
+      "id": "ubuntu-24-04-5-1-desktop",
+      "infoHash": "43519d14444904f6015e1a0d92018068fb0a49fa",
+      "title": "Ubuntu 24.04.5.1 LTS Desktop",
+      "category": "Linux",
+      "sizeBytes": 6250332160,
+      "description": "Canonical's official Noble Numbat desktop installation image. A long-term-support release for Intel and AMD 64-bit systems, supported through 2029.",
+      "license": "GPL and other FOSS licenses",
+      "sourceUrl": "https://ubuntu.com/download/alternative-downloads",
+      "magnetOrTorrentUrl": "https://releases.ubuntu.com/24.04/ubuntu-24.04.5.1-desktop-amd64.iso.torrent",
+      "tags": ["ubuntu", "lts", "iso", "desktop"],
+      "needsSeeds": false
+    },
+    {
+      "id": "kiwix-wikipedia-en-top-100-2026-11",
+      "infoHash": "05d44bf8a9501c5043eea21dbc12707317923b86",
+      "title": "Wikipedia Top 100 for Kiwix",
+      "category": "Knowledge",
+      "sizeBytes": 364603062,
+      "description": "An offline ZIM collection of 100 essential English Wikipedia articles with images, suitable for reading in Kiwix without an internet connection.",
+      "license": "CC BY-SA 3.0; media licenses vary",
+      "sourceUrl": "https://library.kiwix.org/",
+      "magnetOrTorrentUrl": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_100_full_2026-11.zim.torrent",
+      "tags": ["wikipedia", "kiwix", "offline", "zim"],
+      "needsSeeds": true
+    },
+    {
+      "id": "project-gutenberg-archive-2003",
+      "infoHash": "4e4b215168ed182642e9a961481ebd74c7937d13",
+      "title": "Project Gutenberg Archive 2003",
+      "category": "Literature",
+      "sizeBytes": 4139646976,
+      "description": "The first Project Gutenberg DVD, containing nearly all of its first 10,000 eBooks. Preserve and share this early public-domain library as an ISO image.",
+      "license": "Public domain in the US; Project Gutenberg terms",
+      "sourceUrl": "https://archive.org/details/projectgutenbergarchive2003",
+      "magnetOrTorrentUrl": "https://archive.org/download/projectgutenbergarchive2003/projectgutenbergarchive2003_archive.torrent",
+      "tags": ["gutenberg", "books", "public-domain", "iso"],
+      "needsSeeds": true
+    },
+    {
+      "id": "blender-big-buck-bunny-720p",
+      "infoHash": "0e876ce2a1a504f849ca72a5e2bc07347b3bc957",
+      "title": "Big Buck Bunny — 720p",
+      "category": "Open Movies",
+      "sizeBytes": 332243668,
+      "description": "The Blender Institute's open comedy about a gentle rabbit and three troublesome forest rodents, distributed as a 720p AVI with its original legal-torrent files.",
+      "license": "CC BY 3.0",
+      "sourceUrl": "https://archive.org/details/BigBuckBunny_124",
+      "magnetOrTorrentUrl": "https://archive.org/download/BigBuckBunny_124/blender_foundation_-_big_buck_bunny_720p.torrent",
+      "tags": ["blender", "animation", "film", "creative-commons"],
+      "needsSeeds": true
+    },
+    {
+      "id": "blender-sintel-complete",
+      "infoHash": "5301d943b64fa79bc6e1ab36fae18dec67995bfb",
+      "title": "Sintel — Complete Archive",
+      "category": "Open Movies",
+      "sizeBytes": 1808654383,
+      "description": "The Blender Foundation's fantasy short film, with 2K stereo and surround versions, a documentary, and related material from the complete Internet Archive bundle.",
+      "license": "CC BY 3.0",
+      "sourceUrl": "https://archive.org/details/Sintel",
+      "magnetOrTorrentUrl": "https://archive.org/download/Sintel/Sintel_archive.torrent",
+      "tags": ["blender", "animation", "film", "creative-commons"],
+      "needsSeeds": true
+    },
+    {
+      "id": "pmc-open-access-subset",
+      "infoHash": "06d6badd7d1b0cfee00081c28fddd5e15e106165",
+      "title": "PubMed Central Open Access Subset",
+      "category": "Science",
+      "sizeBytes": 84144856912,
+      "description": "A large Academic Torrents mirror of biomedical and life-science articles from the NIH/NLM Open Access Subset, packaged as bulk text and XML archives for research.",
+      "license": "Creative Commons or similar; per-article terms",
+      "sourceUrl": "https://academictorrents.com/details/06d6badd7d1b0cfee00081c28fddd5e15e106165",
+      "magnetOrTorrentUrl": "https://academictorrents.com/download/06d6badd7d1b0cfee00081c28fddd5e15e106165.torrent",
+      "tags": ["pubmed", "research", "biomedicine", "open-access"],
+      "needsSeeds": true
+    }
+  ]
+}

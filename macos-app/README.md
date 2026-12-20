@@ -1,0 +1,72 @@
+# QBitMac
+
+A native macOS SwiftUI frontend for the local `qbittorrent-nox` WebAPI. All code in this directory is independent of the upstream C++/Qt sources.
+
+## Requirements
+
+- macOS 14 or later
+- Xcode 15 or later (Swift 6 toolchain recommended)
+- A built `../build/qbittorrent-nox.app/Contents/MacOS/qbittorrent-nox`
+- Qt plugins from Homebrew (`qtbase`) during development
+
+## Build and run
+
+```sh
+cd macos-app
+./Scripts/run-app.sh
+```
+
+This builds and opens `.build/QBitMac.app` with `magnet:` and `.torrent` associations. For rapid UI iteration, `swift run QBitMac` also works, but direct executables do not register Launch Services handlers. Use `./Scripts/run-app.sh release` for an optimized build.
+
+The engine uses an isolated profile at `~/Library/Application Support/QBitMac/qbt-profile`, listens only on `127.0.0.1`, and chooses a free WebAPI port on every launch. Its one-session administrator password is read from engine output; it is never shown in the UI.
+
+Environment overrides for development:
+
+- `QBT_ENGINE_PATH`: absolute path to `qbittorrent-nox`
+- `QBT_QT_PLUGIN_PATH`: absolute path to Qt's plugin directory
+
+## Tests
+
+```sh
+swift test
+QBT_RUN_ENGINE_TESTS=1 swift test --filter EngineEndToEndTests
+```
+
+The second command launches the real engine, logs in, reads a full sync snapshot and a delta, and verifies graceful shutdown. Unit tests do not need the engine.
+
+## Targets
+
+- `QBitAPI`: server connection, authentication, WebAPI models and commands, and incremental `sync/maindata` state. It has no SwiftUI dependency and supports remote HTTP(S) servers.
+- `QBitMacCore`: local process lifecycle and polling state.
+- `QBitMac`: native SwiftUI application.
+
+The app includes a native Settings scene, an inspector with live overview/files/trackers/peers, drag-and-drop, and Launch Services handlers. `Resources/Info.plist` and `Scripts/package-app.sh` keep packaging independent of an Xcode project.
+
+## Explore catalog
+
+Explore provides search, category and needs-seeds filters, and one-click downloads from a curated legal catalog. It first tries the remote JSON URL configured in Settings → Explore. If the URL is unavailable or invalid, it uses the seven verified entries in `Resources/catalog.json`, which also works offline and in direct `swift run` builds.
+
+The remote endpoint must return a document with this shape:
+
+```json
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "unique-id",
+      "infoHash": "optional-hex-info-hash",
+      "title": "Title",
+      "category": "Linux",
+      "sizeBytes": 1000000,
+      "description": "Description",
+      "license": "License",
+      "sourceUrl": "https://example.com/project",
+      "magnetOrTorrentUrl": "magnet:?xt=urn:btih:…",
+      "tags": ["tag"],
+      "needsSeeds": true
+    }
+  ]
+}
+```
+
+The default remote URL is a GitHub Raw placeholder intended to be replaced with a maintained catalog location. `infoHash` is optional but recommended: it lets Explore mark matching torrents as already added, even when they were added outside Explore or before an app restart. Magnet hashes and the persisted Explore history are used as fallbacks.
