@@ -26,6 +26,8 @@ To regenerate `Resources/AppIcon.png` and `Resources/AppIcon.icns` from the mast
 
 The engine uses an isolated profile at `~/Library/Application Support/FreeHarbor/qbt-profile` (automatically migrating an existing legacy `~/Library/Application Support/QBitMac/qbt-profile` on first launch if present), defaults torrent downloads to `~/Downloads`, listens only on `127.0.0.1`, and chooses a free WebAPI port on every launch. Its one-session administrator password is read from engine output; it is never shown in the UI.
 
+Closing the main window with the red button keeps FreeHarbor and the engine running, so downloads and seeding continue. Reopen the window from the Dock. Quitting with Cmd+Q stops the engine cleanly.
+
 Environment overrides for development:
 
 - `QBT_ENGINE_PATH`: absolute path to `qbittorrent-nox`
