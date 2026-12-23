@@ -1,6 +1,7 @@
 .build/
 .swiftpm/
 dist/
+DEPLOY.md
 DerivedData/
 *.xcodeproj/xcuserdata/
 *.xcworkspace/xcuserdata/
