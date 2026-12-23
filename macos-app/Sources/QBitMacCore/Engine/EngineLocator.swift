@@ -5,6 +5,21 @@ public struct EngineConfiguration: Sendable {
     public let profileURL: URL
     public let qtPluginURL: URL
     public let port: Int
+    public let isBundled: Bool
+
+    public init(
+        binaryURL: URL,
+        profileURL: URL,
+        qtPluginURL: URL,
+        port: Int,
+        isBundled: Bool = false
+    ) {
+        self.binaryURL = binaryURL
+        self.profileURL = profileURL
+        self.qtPluginURL = qtPluginURL
+        self.port = port
+        self.isBundled = isBundled
+    }
 }
 
 public enum EngineLocatorError: Error, LocalizedError {
@@ -24,43 +39,73 @@ public enum EngineLocatorError: Error, LocalizedError {
 public struct EngineLocator {
     private let fileManager: FileManager
     private let environment: [String: String]
+    private let bundleURL: URL?
     private let resourceURL: URL?
+    private let developmentBinaryURL: URL
 
     public init(
         fileManager: FileManager = .default,
         environment: [String: String] = ProcessInfo.processInfo.environment,
-        resourceURL: URL? = Bundle.main.resourceURL
+        bundleURL: URL? = Bundle.main.bundleURL,
+        resourceURL: URL? = Bundle.main.resourceURL,
+        developmentBinaryURL: URL? = nil
     ) {
         self.fileManager = fileManager
         self.environment = environment
+        self.bundleURL = bundleURL
         self.resourceURL = resourceURL
+        self.developmentBinaryURL = developmentBinaryURL ?? Self.defaultDevelopmentBinaryURL
     }
 
     public func locate(profileURL: URL, port: Int) throws -> EngineConfiguration {
-        let binary = try locateBinary()
+        let (binary, isBundled) = try locateBinary()
         let plugins = try locateQtPlugins()
-        return EngineConfiguration(binaryURL: binary, profileURL: profileURL, qtPluginURL: plugins, port: port)
+        return EngineConfiguration(
+            binaryURL: binary,
+            profileURL: profileURL,
+            qtPluginURL: plugins,
+            port: port,
+            isBundled: isBundled
+        )
     }
 
-    private func locateBinary() throws -> URL {
-        var candidates: [URL] = []
+    private func locateBinary() throws -> (URL, Bool) {
+        var checked: [URL] = []
+
         if let override = environment["QBT_ENGINE_PATH"], !override.isEmpty {
-            candidates.append(URL(fileURLWithPath: override, isDirectory: false))
+            let overrideURL = URL(fileURLWithPath: override, isDirectory: false)
+            checked.append(overrideURL)
+            if fileManager.isExecutableFile(atPath: overrideURL.path) {
+                return (overrideURL.standardizedFileURL, false)
+            }
         }
 
-        let developmentBinary = Self.macosAppDirectory
-            .deletingLastPathComponent()
-            .appendingPathComponent("build/qbittorrent-nox.app/Contents/MacOS/qbittorrent-nox")
-        candidates.append(developmentBinary)
-
+        // Bundled mode takes priority over local development builds.
+        var bundledCandidates: [URL] = []
         if let resourceURL {
-            candidates.append(resourceURL.appendingPathComponent("qbittorrent-nox"))
+            bundledCandidates.append(resourceURL.appendingPathComponent("engine/qbittorrent-nox", isDirectory: false))
+        }
+        if let bundleURL {
+            bundledCandidates.append(bundleURL.appendingPathComponent("Contents/Helpers/qbittorrent-nox", isDirectory: false))
+        }
+        if let resourceURL {
+            bundledCandidates.append(resourceURL.appendingPathComponent("qbittorrent-nox", isDirectory: false))
         }
 
-        if let match = candidates.first(where: { fileManager.isExecutableFile(atPath: $0.path) }) {
-            return match.standardizedFileURL
+        for candidate in bundledCandidates {
+            checked.append(candidate)
+            if fileManager.isExecutableFile(atPath: candidate.path) {
+                return (candidate.standardizedFileURL, true)
+            }
         }
-        throw EngineLocatorError.binaryNotFound(candidates.map(\.path))
+
+        // Dev fallback to the repository build tree.
+        checked.append(developmentBinaryURL)
+        if fileManager.isExecutableFile(atPath: developmentBinaryURL.path) {
+            return (developmentBinaryURL.standardizedFileURL, false)
+        }
+
+        throw EngineLocatorError.binaryNotFound(checked.map(\.path))
     }
 
     private func locateQtPlugins() throws -> URL {
@@ -68,9 +113,13 @@ public struct EngineLocator {
         if let override = environment["QBT_QT_PLUGIN_PATH"], !override.isEmpty {
             candidates.append(URL(fileURLWithPath: override, isDirectory: true))
         }
+
+        // Bundled plugins take priority over Homebrew installations.
         if let resourceURL {
+            candidates.append(resourceURL.appendingPathComponent("engine/plugins", isDirectory: true))
             candidates.append(resourceURL.appendingPathComponent("plugins", isDirectory: true))
         }
+
         candidates.append(contentsOf: [
             URL(fileURLWithPath: "/opt/homebrew/opt/qtbase/share/qt/plugins", isDirectory: true),
             URL(fileURLWithPath: "/usr/local/opt/qtbase/share/qt/plugins", isDirectory: true)
@@ -95,6 +144,12 @@ public struct EngineLocator {
         }
 
         throw EngineLocatorError.qtPluginsNotFound
+    }
+
+    private static var defaultDevelopmentBinaryURL: URL {
+        macosAppDirectory
+            .deletingLastPathComponent()
+            .appendingPathComponent("build/qbittorrent-nox.app/Contents/MacOS/qbittorrent-nox")
     }
 
     private static var macosAppDirectory: URL {

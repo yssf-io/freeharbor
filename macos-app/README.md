@@ -24,6 +24,26 @@ To regenerate `Resources/AppIcon.png` and `Resources/AppIcon.icns` from the mast
 ./Scripts/generate-icon.swift
 ```
 
+## Release packaging & notarization
+
+To build a self-contained Apple Silicon (`arm64`) `FreeHarbor.app` and `FreeHarbor-arm64.dmg` in `macos-app/dist/` with `qbittorrent-nox`, all Homebrew `.dylib` dependencies, and Qt TLS plugins bundled and relocated:
+
+```sh
+# Local ad-hoc verification build (no Developer ID required)
+./Scripts/package-release.sh --adhoc
+
+# Signed Hardened Runtime release build
+DEVELOPER_ID_APP="Developer ID Application: Your Name (TEAMID)" \
+  ./Scripts/package-release.sh
+
+# Signed, notarized, and stapled release build
+DEVELOPER_ID_APP="Developer ID Application: Your Name (TEAMID)" \
+NOTARY_PROFILE="freeharbor-notary" \
+  ./Scripts/package-release.sh --notarize
+```
+
+The script fails if any bundled binary or library retains a `/opt/homebrew` or `/usr/local` dependency or `LC_RPATH`. When `Contents/Resources/engine/qbittorrent-nox` and `Contents/Resources/engine/plugins` exist inside `FreeHarbor.app`, `EngineLocator` launches the bundled engine automatically and falls back to `../build/qbittorrent-nox.app` during local development.
+
 The engine uses an isolated profile at `~/Library/Application Support/FreeHarbor/qbt-profile` (automatically migrating an existing legacy `~/Library/Application Support/QBitMac/qbt-profile` on first launch if present), defaults torrent downloads to `~/Downloads`, listens only on `127.0.0.1`, and chooses a free WebAPI port on every launch. Its one-session administrator password is read from engine output; it is never shown in the UI.
 
 Closing the main window with the red button keeps FreeHarbor and the engine running, so downloads and seeding continue. Reopen the window from the Dock. Quitting with Cmd+Q stops the engine cleanly.
