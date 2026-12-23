@@ -82,8 +82,8 @@ struct AboutView: View {
 
     private var versionDescription: String {
         let info = Bundle.main.infoDictionary
-        let shortVersion = info?["CFBundleShortVersionString"] as? String ?? "0.3.0"
-        let buildNumber = info?["CFBundleVersion"] as? String ?? "3"
+        let shortVersion = info?["CFBundleShortVersionString"] as? String ?? "0.3.1"
+        let buildNumber = info?["CFBundleVersion"] as? String ?? "4"
         return "Version \(shortVersion) (\(buildNumber))"
     }
 }
