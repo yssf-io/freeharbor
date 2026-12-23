@@ -5,8 +5,8 @@ final class CatalogServiceTests: XCTestCase {
     func testBundledCatalogSchemaAndVerifiedEntries() throws {
         let document = try JSONDecoder().decode(CatalogDocument.self, from: Data(contentsOf: bundledURL))
         XCTAssertEqual(document.version, 1)
-        XCTAssertEqual(document.entries.count, 7)
-        XCTAssertEqual(Set(document.entries.map(\.id)).count, 7)
+        XCTAssertGreaterThanOrEqual(document.entries.count, 40)
+        XCTAssertEqual(Set(document.entries.map(\.id)).count, document.entries.count)
         for entry in document.entries {
             XCTAssertFalse(entry.title.isEmpty)
             XCTAssertGreaterThan(entry.sizeBytes, 0)
@@ -27,7 +27,7 @@ final class CatalogServiceTests: XCTestCase {
         )
         let result = try await service.loadCatalog()
         XCTAssertEqual(result.source, .bundled)
-        XCTAssertEqual(result.entries.count, 7)
+        XCTAssertGreaterThanOrEqual(result.entries.count, 40)
         XCTAssertNotNil(result.notice)
     }
 
@@ -35,7 +35,7 @@ final class CatalogServiceTests: XCTestCase {
         let service = CatalogService(bundledURL: bundledURL)
         let result = try service.loadBundledCatalog()
         XCTAssertEqual(result.source, .bundled)
-        XCTAssertEqual(result.entries.count, 7)
+        XCTAssertGreaterThanOrEqual(result.entries.count, 40)
         XCTAssertNil(result.notice)
     }
 

@@ -2,16 +2,535 @@
   "version": 1,
   "entries": [
     {
+      "id": "kiwix-wikipedia-en-all-maxi-2026-08",
+      "infoHash": "0c0174d52eaf706124d048c25f0062dc30af14c9",
+      "title": "English Wikipedia — Complete (With Images)",
+      "category": "Knowledge",
+      "sizeBytes": 127418087648,
+      "description": "The entire English Wikipedia (6.8M+ articles with full images) packaged as an offline Kiwix ZIM archive. Browse humanity's largest open encyclopedia completely offline.",
+      "license": "CC BY-SA 4.0; media licenses vary",
+      "sourceUrl": "https://library.kiwix.org/",
+      "magnetOrTorrentUrl": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_all_maxi_2026-08.zim.torrent",
+      "tags": [
+        "wikipedia",
+        "kiwix",
+        "offline",
+        "encyclopedia",
+        "zim"
+      ],
+      "needsSeeds": true
+    },
+    {
+      "id": "kiwix-wikipedia-en-all-nopic-2026-06",
+      "infoHash": "1cf98ae8b0b102ddb9af5c9dd20e006adca9f012",
+      "title": "English Wikipedia — Complete (Text Only)",
+      "category": "Knowledge",
+      "sizeBytes": 52690706555,
+      "description": "Every English Wikipedia article in full text without images, cutting storage size by more than half for compact offline Kiwix libraries and USB archival.",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://library.kiwix.org/",
+      "magnetOrTorrentUrl": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_all_nopic_2026-06.zim.torrent",
+      "tags": [
+        "wikipedia",
+        "kiwix",
+        "offline",
+        "text-only",
+        "zim"
+      ],
+      "needsSeeds": true
+    },
+    {
+      "id": "kiwix-wikipedia-en-top-maxi-2026-12",
+      "infoHash": "1635cbc7a702ad59a8233d48e26c355cb4a1abde",
+      "title": "Best of Wikipedia (Top 50,000 Articles)",
+      "category": "Knowledge",
+      "sizeBytes": 7748075450,
+      "description": "A curated Kiwix ZIM selection of the 50,000 most popular English Wikipedia articles with full illustrations—ideal for laptops and travel.",
+      "license": "CC BY-SA 4.0; media licenses vary",
+      "sourceUrl": "https://library.kiwix.org/",
+      "magnetOrTorrentUrl": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_top_maxi_2026-12.zim.torrent",
+      "tags": [
+        "wikipedia",
+        "kiwix",
+        "offline",
+        "curated",
+        "zim"
+      ],
+      "needsSeeds": true
+    },
+    {
+      "id": "kiwix-wikimed-en-2026-10",
+      "infoHash": "70b3364c943d87a27b064f71a85a05292eaa4548",
+      "title": "WikiMed Medical Encyclopedia",
+      "category": "Knowledge",
+      "sizeBytes": 1864210320,
+      "description": "Offline medical reference compiled by Wiki Project Med Foundation from Wikipedia's peer-reviewed health, anatomy, pharmacology, and emergency care articles.",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://library.kiwix.org/",
+      "magnetOrTorrentUrl": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_medicine_maxi_2026-10.zim.torrent",
+      "tags": [
+        "medicine",
+        "health",
+        "wikipedia",
+        "kiwix",
+        "offline"
+      ],
+      "needsSeeds": true
+    },
+    {
+      "id": "kiwix-wiktionary-en-all-2026-11",
+      "infoHash": "33581567236b9ec3b46dab38e917b812ceb6deea",
+      "title": "Wiktionary — Complete English Dictionary",
+      "category": "Knowledge",
+      "sizeBytes": 14847562421,
+      "description": "The full English Wiktionary database with definitions, etymologies, pronunciations, and multilingual translations packaged for offline Kiwix browsing.",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://library.kiwix.org/",
+      "magnetOrTorrentUrl": "https://download.kiwix.org/zim/wiktionary/wiktionary_en_all_nopic_2026-11.zim.torrent",
+      "tags": [
+        "wiktionary",
+        "dictionary",
+        "language",
+        "kiwix",
+        "offline"
+      ],
+      "needsSeeds": true
+    },
+    {
+      "id": "kiwix-wikibooks-en-all-2026-10",
+      "infoHash": "47a98b835dd723ca1aa24de445701769761ac0ac",
+      "title": "Wikibooks — Open-Content Textbooks",
+      "category": "Knowledge",
+      "sizeBytes": 4739739728,
+      "description": "The complete English Wikibooks collection of free, collaboratively written textbooks, programming manuals, and cookbooks with full images.",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://library.kiwix.org/",
+      "magnetOrTorrentUrl": "https://download.kiwix.org/zim/wikibooks/wikibooks_en_all_maxi_2026-10.zim.torrent",
+      "tags": [
+        "wikibooks",
+        "textbooks",
+        "education",
+        "kiwix",
+        "offline"
+      ],
+      "needsSeeds": true
+    },
+    {
+      "id": "kiwix-wikivoyage-en-all-2026-12",
+      "infoHash": "f1abe111f020999120b70adbc536e93594e6ec50",
+      "title": "Wikivoyage — Worldwide Travel Guide",
+      "category": "Knowledge",
+      "sizeBytes": 1081020568,
+      "description": "Complete offline worldwide travel guide covering cities, regions, transit, maps, and local phrasebooks with images for offline travel.",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://library.kiwix.org/",
+      "magnetOrTorrentUrl": "https://download.kiwix.org/zim/wikivoyage/wikivoyage_en_all_maxi_2026-12.zim.torrent",
+      "tags": [
+        "wikivoyage",
+        "travel",
+        "guides",
+        "kiwix",
+        "offline"
+      ],
+      "needsSeeds": true
+    },
+    {
+      "id": "kiwix-ifixit-en-all-2026-12",
+      "infoHash": "129762b1abc6a6b1f8b30c948cb8903bb70fc9e7",
+      "title": "iFixit Repair Guides — Complete English",
+      "category": "Knowledge",
+      "sizeBytes": 4261438116,
+      "description": "Tens of thousands of step-by-step electronics, appliance, vehicle, and hardware repair manuals from the iFixit right-to-repair community.",
+      "license": "CC BY-NC-SA 3.0",
+      "sourceUrl": "https://library.kiwix.org/",
+      "magnetOrTorrentUrl": "https://download.kiwix.org/zim/ifixit/ifixit_en_all_2026-12.zim.torrent",
+      "tags": [
+        "ifixit",
+        "repair",
+        "hardware",
+        "manuals",
+        "kiwix"
+      ],
+      "needsSeeds": true
+    },
+    {
+      "id": "kiwix-stackoverflow-en-all-2026-07",
+      "infoHash": "5fcfd07caf5e9b2fa64e930c329b58c70ae4ebe9",
+      "title": "Stack Overflow — Complete Q&A Archive",
+      "category": "Knowledge",
+      "sizeBytes": 114855633696,
+      "description": "The complete searchable Stack Overflow programming Q&A archive packaged as a Kiwix ZIM file for offline engineering reference.",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://library.kiwix.org/",
+      "magnetOrTorrentUrl": "https://download.kiwix.org/zim/stack_exchange/stackoverflow.com_en_all_2026-07.zim.torrent",
+      "tags": [
+        "stackoverflow",
+        "programming",
+        "developer",
+        "kiwix",
+        "offline"
+      ],
+      "needsSeeds": true
+    },
+    {
+      "id": "kiwix-mdn-web-docs-2026-11",
+      "infoHash": "7a7f3c59fb46da1de5f9c03a2c401a79b6853f75",
+      "title": "MDN Web Docs (Offline)",
+      "category": "Knowledge",
+      "sizeBytes": 587508281,
+      "description": "Complete offline snapshot of Mozilla's MDN Web Docs covering HTML, CSS, JavaScript, Web APIs, HTTP, and web security.",
+      "license": "CC BY-SA 2.5 / MIT",
+      "sourceUrl": "https://library.kiwix.org/",
+      "magnetOrTorrentUrl": "https://download.kiwix.org/zim/zimit/developer.mozilla.org_en_all_2026-11.zim.torrent",
+      "tags": [
+        "mdn",
+        "web",
+        "html",
+        "css",
+        "javascript",
+        "kiwix"
+      ],
+      "needsSeeds": true
+    },
+    {
+      "id": "kiwix-archwiki-en-2026-10",
+      "infoHash": "6246150ff259280ecba358bdc2c1725a97b3d77f",
+      "title": "ArchWiki — Complete Offline Manual",
+      "category": "Knowledge",
+      "sizeBytes": 38311014,
+      "description": "The renowned Arch Linux Wiki—widely regarded as one of the finest Linux administration and troubleshooting references—available offline.",
+      "license": "GNU FDL 1.3",
+      "sourceUrl": "https://library.kiwix.org/",
+      "magnetOrTorrentUrl": "https://download.kiwix.org/zim/other/archlinux_en_all_maxi_2026-10.zim.torrent",
+      "tags": [
+        "arch",
+        "linux",
+        "wiki",
+        "documentation",
+        "kiwix"
+      ],
+      "needsSeeds": true
+    },
+    {
+      "id": "kiwix-gutenberg-en-all-2025-11",
+      "infoHash": "b6ee493f3e9866453ddae86b4f9f2099302c3ff8",
+      "title": "Project Gutenberg — Complete English Library",
+      "category": "Literature",
+      "sizeBytes": 221251590584,
+      "description": "The complete English Project Gutenberg collection (~70,000+ public-domain books with cover art, EPUBs, and full-text search) in a single offline Kiwix ZIM archive.",
+      "license": "Public domain (US); Project Gutenberg terms",
+      "sourceUrl": "https://library.kiwix.org/",
+      "magnetOrTorrentUrl": "https://download.kiwix.org/zim/gutenberg/gutenberg_en_all_2025-11.zim.torrent",
+      "tags": [
+        "gutenberg",
+        "books",
+        "ebooks",
+        "public-domain",
+        "kiwix"
+      ],
+      "needsSeeds": true
+    },
+    {
+      "id": "kiwix-wikisource-en-all-2026-09",
+      "infoHash": "3052c8f51c469e847c9291e2e116bfec2789d530",
+      "title": "Wikisource — Complete Free Source Library",
+      "category": "Literature",
+      "sizeBytes": 8615937017,
+      "description": "The full English Wikisource archive of historical documents, classic novels, poetry, treaties, and primary source texts packaged for offline reading.",
+      "license": "Public domain / CC BY-SA 4.0",
+      "sourceUrl": "https://library.kiwix.org/",
+      "magnetOrTorrentUrl": "https://download.kiwix.org/zim/wikisource/wikisource_en_all_maxi_2026-09.zim.torrent",
+      "tags": [
+        "wikisource",
+        "books",
+        "history",
+        "public-domain",
+        "kiwix"
+      ],
+      "needsSeeds": true
+    },
+    {
+      "id": "project-gutenberg-archive-2003",
+      "infoHash": "4e4b215168ed182642e9a961481ebd74c7937d13",
+      "title": "Project Gutenberg Archive 2003 (First 10,000 eBooks)",
+      "category": "Literature",
+      "sizeBytes": 4143972352,
+      "description": "The historic first Project Gutenberg DVD ISO containing nearly all of its first 10,000 public-domain eBooks preserved on the Internet Archive.",
+      "license": "Public domain in the US; Project Gutenberg terms",
+      "sourceUrl": "https://archive.org/details/projectgutenbergarchive2003",
+      "magnetOrTorrentUrl": "https://archive.org/download/projectgutenbergarchive2003/projectgutenbergarchive2003_archive.torrent",
+      "tags": [
+        "gutenberg",
+        "books",
+        "public-domain",
+        "iso",
+        "archive"
+      ],
+      "needsSeeds": true
+    },
+    {
+      "id": "librivox-pride-and-prejudice",
+      "infoHash": "eede30ac09fa5fba1fe561ca94cff92fa6d38592",
+      "title": "Pride and Prejudice — LibriVox Audiobook",
+      "category": "Literature",
+      "sizeBytes": 2029643214,
+      "description": "Jane Austen's classic novel read by LibriVox volunteers in unabridged public-domain audio, hosted on the Internet Archive.",
+      "license": "Public domain (CC0)",
+      "sourceUrl": "https://archive.org/details/pride_and_prejudice_librivox",
+      "magnetOrTorrentUrl": "https://archive.org/download/pride_and_prejudice_librivox/pride_and_prejudice_librivox_archive.torrent",
+      "tags": [
+        "librivox",
+        "audiobook",
+        "classic",
+        "jane-austen",
+        "public-domain"
+      ],
+      "needsSeeds": true
+    },
+    {
+      "id": "librivox-sherlock-holmes",
+      "infoHash": "bc1de193bd7c63a9b4036a014127dd07492faeae",
+      "title": "The Adventures of Sherlock Holmes — LibriVox",
+      "category": "Literature",
+      "sizeBytes": 3548381184,
+      "description": "Sir Arthur Conan Doyle's twelve iconic detective short stories, read unabridged by LibriVox volunteers in public-domain audio.",
+      "license": "Public domain (CC0)",
+      "sourceUrl": "https://archive.org/details/adventures_holmes",
+      "magnetOrTorrentUrl": "https://archive.org/download/adventures_holmes/adventures_holmes_archive.torrent",
+      "tags": [
+        "librivox",
+        "audiobook",
+        "sherlock-holmes",
+        "mystery",
+        "public-domain"
+      ],
+      "needsSeeds": true
+    },
+    {
+      "id": "librivox-moby-dick",
+      "infoHash": "0e83947979a9bc3c0d569c93e4429b296943616c",
+      "title": "Moby-Dick, or the Whale — LibriVox Audiobook",
+      "category": "Literature",
+      "sizeBytes": 4095737856,
+      "description": "Herman Melville's epic maritime masterpiece read unabridged by LibriVox volunteers in lossless and MP3 public-domain audio.",
+      "license": "Public domain (Public Domain Mark 1.0)",
+      "sourceUrl": "https://archive.org/details/moby_dick_librivox",
+      "magnetOrTorrentUrl": "https://archive.org/download/moby_dick_librivox/moby_dick_librivox_archive.torrent",
+      "tags": [
+        "librivox",
+        "audiobook",
+        "melville",
+        "classic",
+        "public-domain"
+      ],
+      "needsSeeds": true
+    },
+    {
+      "id": "osm-planet-2026-12-14",
+      "infoHash": "455c5eff1a858b55484352b81df86d377444ebc1",
+      "title": "OpenStreetMap — Complete World Planet (PBF)",
+      "category": "Science",
+      "sizeBytes": 96463946993,
+      "description": "The full OpenStreetMap geographic database of the entire Earth in compact Protocolbuffer Binary Format (PBF), for GIS, routing, and offline mapping.",
+      "license": "Open Database License (ODbL 1.0)",
+      "sourceUrl": "https://planet.openstreetmap.org/",
+      "magnetOrTorrentUrl": "https://planet.openstreetmap.org/pbf/planet-261214.osm.pbf.torrent",
+      "tags": [
+        "openstreetmap",
+        "gis",
+        "maps",
+        "geodata",
+        "planet"
+      ],
+      "needsSeeds": false
+    },
+    {
+      "id": "pmc-open-access-subset",
+      "infoHash": "06d6badd7d1b0cfee00081c28fddd5e15e106165",
+      "title": "PubMed Central Open Access Subset",
+      "category": "Science",
+      "sizeBytes": 84144856912,
+      "description": "Academic Torrents mirror of NIH/NLM biomedical and life-science open-access research papers packaged as bulk text and XML archives.",
+      "license": "Creative Commons or similar; per-article terms",
+      "sourceUrl": "https://academictorrents.com/details/06d6badd7d1b0cfee00081c28fddd5e15e106165",
+      "magnetOrTorrentUrl": "https://academictorrents.com/download/06d6badd7d1b0cfee00081c28fddd5e15e106165.torrent",
+      "tags": [
+        "pubmed",
+        "research",
+        "biomedicine",
+        "open-access",
+        "science"
+      ],
+      "needsSeeds": true
+    },
+    {
+      "id": "crossref-public-data-2021",
+      "infoHash": "e4287cb7619999709f6e9db5c359dda17e93d515",
+      "title": "Crossref Public Data File (Scholarly DOI Metadata)",
+      "category": "Science",
+      "sizeBytes": 102509014730,
+      "description": "Over 120 million scholarly publication metadata records, citations, and DOIs released by Crossref for open scientometrics and research indexing.",
+      "license": "Public domain (CC0)",
+      "sourceUrl": "https://academictorrents.com/details/e4287cb7619999709f6e9db5c359dda17e93d515",
+      "magnetOrTorrentUrl": "https://academictorrents.com/download/e4287cb7619999709f6e9db5c359dda17e93d515.torrent",
+      "tags": [
+        "crossref",
+        "citations",
+        "metadata",
+        "research",
+        "open-science"
+      ],
+      "needsSeeds": true
+    },
+    {
+      "id": "spoken-wikipedia-corpus",
+      "infoHash": "5d2a7304089a97cecb5de3f055495ed65013c968",
+      "title": "Spoken Wikipedia Multilingual Audio Corpus",
+      "category": "Science",
+      "sizeBytes": 16833686963,
+      "description": "Hundreds of hours of aligned human-read Wikipedia articles in English, German, and Dutch for speech recognition and linguistics research.",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://academictorrents.com/details/5d2a7304089a97cecb5de3f055495ed65013c968",
+      "magnetOrTorrentUrl": "https://academictorrents.com/download/5d2a7304089a97cecb5de3f055495ed65013c968.torrent",
+      "tags": [
+        "speech",
+        "audio",
+        "nlp",
+        "wikipedia",
+        "dataset"
+      ],
+      "needsSeeds": true
+    },
+    {
+      "id": "cifar-100-dataset",
+      "infoHash": "4fb115df73d3313fae9264fd6c0bad061add2d63",
+      "title": "CIFAR-100 Image Classification Dataset",
+      "category": "Science",
+      "sizeBytes": 169168619,
+      "description": "Classic 60,000-image computer vision benchmark spanning 100 fine-grained object classes, widely used for machine learning research and teaching.",
+      "license": "Open research dataset (MIT / University of Toronto)",
+      "sourceUrl": "https://academictorrents.com/details/4fb115df73d3313fae9264fd6c0bad061add2d63",
+      "magnetOrTorrentUrl": "https://academictorrents.com/download/4fb115df73d3313fae9264fd6c0bad061add2d63.torrent",
+      "tags": [
+        "ml",
+        "computer-vision",
+        "cifar",
+        "dataset",
+        "benchmark"
+      ],
+      "needsSeeds": true
+    },
+    {
+      "id": "mnist-png-dataset",
+      "infoHash": "4d563087fb327739d7ec9ee9a0d32c4cb8b0355e",
+      "title": "MNIST Handwritten Digits Dataset (PNG)",
+      "category": "Science",
+      "sizeBytes": 15683414,
+      "description": "The classic 70,000 handwritten digit benchmark dataset converted to ready-to-inspect PNG images for machine learning experimentation and tutorials.",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://academictorrents.com/details/4d563087fb327739d7ec9ee9a0d32c4cb8b0355e",
+      "magnetOrTorrentUrl": "https://academictorrents.com/download/4d563087fb327739d7ec9ee9a0d32c4cb8b0355e.torrent",
+      "tags": [
+        "ml",
+        "mnist",
+        "digits",
+        "dataset",
+        "computer-vision"
+      ],
+      "needsSeeds": true
+    },
+    {
+      "id": "kiwix-phet-simulations-2026-11",
+      "infoHash": "02bf4d174095f7bfa592730be513c0cadbdf5b8d",
+      "title": "PhET Interactive Science & Math Simulations",
+      "category": "Science",
+      "sizeBytes": 114909149,
+      "description": "University of Colorado Boulder's acclaimed interactive HTML5 simulations for physics, chemistry, biology, earth science, and mathematics.",
+      "license": "CC BY 4.0",
+      "sourceUrl": "https://library.kiwix.org/",
+      "magnetOrTorrentUrl": "https://download.kiwix.org/zim/phet/phet_en_all_2026-11.zim.torrent",
+      "tags": [
+        "phet",
+        "physics",
+        "chemistry",
+        "math",
+        "education",
+        "kiwix"
+      ],
+      "needsSeeds": true
+    },
+    {
+      "id": "kiwix-math-stackexchange-2026-08",
+      "infoHash": "b1f704100d42c5b071d1bbe3c5bdba3777d807fa",
+      "title": "Mathematics Stack Exchange Archive",
+      "category": "Science",
+      "sizeBytes": 7417271999,
+      "description": "Complete offline archive of Mathematics Stack Exchange proofs, problem discussions, and explanations across algebra, calculus, topology, and logic.",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://library.kiwix.org/",
+      "magnetOrTorrentUrl": "https://download.kiwix.org/zim/stack_exchange/math.stackexchange.com_en_all_2026-08.zim.torrent",
+      "tags": [
+        "math",
+        "stackexchange",
+        "proofs",
+        "education",
+        "kiwix"
+      ],
+      "needsSeeds": true
+    },
+    {
+      "id": "kiwix-unix-stackexchange-2026-10",
+      "infoHash": "d4dae226198507bbf3ce85e216bd26bb221ea374",
+      "title": "Unix & Linux Stack Exchange Archive",
+      "category": "Science",
+      "sizeBytes": 1316253305,
+      "description": "Complete offline Q&A archive covering Unix, Linux, POSIX shells, kernels, filesystems, and systems engineering.",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://library.kiwix.org/",
+      "magnetOrTorrentUrl": "https://download.kiwix.org/zim/stack_exchange/unix.stackexchange.com_en_all_2026-10.zim.torrent",
+      "tags": [
+        "unix",
+        "linux",
+        "systems",
+        "stackexchange",
+        "kiwix"
+      ],
+      "needsSeeds": true
+    },
+    {
       "id": "arch-linux-2026-12-01",
       "infoHash": "183b68f910ff6d73eaac7e06d65042324b09c413",
       "title": "Arch Linux 2026.12.01",
       "category": "Linux",
       "sizeBytes": 1333084160,
-      "description": "The current official Arch Linux installation image for x86_64, with a simple, rolling-release base system built from the latest packages.",
+      "description": "Official Arch Linux x86_64 installation image featuring a minimalist, rolling-release Linux base built from the latest upstream packages.",
       "license": "GPL and other FOSS licenses",
       "sourceUrl": "https://archlinux.org/releng/releases/2026.12.01/",
       "magnetOrTorrentUrl": "magnet:?xt=urn:btih:183b68f910ff6d73eaac7e06d65042324b09c413&dn=archlinux-2026.12.01-x86_64.iso",
-      "tags": ["arch", "iso", "x86_64", "rolling-release"],
+      "tags": [
+        "arch",
+        "iso",
+        "x86_64",
+        "rolling-release"
+      ],
+      "needsSeeds": false
+    },
+    {
+      "id": "ubuntu-26-04-1-desktop",
+      "infoHash": "5b1e0d988fc7a0c9e99bd852071681a59974b39f",
+      "title": "Ubuntu 26.04.1 LTS Desktop",
+      "category": "Linux",
+      "sizeBytes": 6482409472,
+      "description": "Canonical's latest Long-Term Support Ubuntu desktop image for 64-bit Intel and AMD systems, backed by five years of security updates.",
+      "license": "GPL and other FOSS licenses",
+      "sourceUrl": "https://ubuntu.com/download/alternative-downloads",
+      "magnetOrTorrentUrl": "https://releases.ubuntu.com/26.04/ubuntu-26.04.1-desktop-amd64.iso.torrent",
+      "tags": [
+        "ubuntu",
+        "lts",
+        "iso",
+        "desktop"
+      ],
       "needsSeeds": false
     },
     {
@@ -20,77 +539,317 @@
       "title": "Ubuntu 24.04.5.1 LTS Desktop",
       "category": "Linux",
       "sizeBytes": 6250332160,
-      "description": "Canonical's official Noble Numbat desktop installation image. A long-term-support release for Intel and AMD 64-bit systems, supported through 2029.",
+      "description": "Canonical's Noble Numbat Long-Term Support desktop installation image for 64-bit Intel and AMD machines, supported through 2029.",
       "license": "GPL and other FOSS licenses",
       "sourceUrl": "https://ubuntu.com/download/alternative-downloads",
       "magnetOrTorrentUrl": "https://releases.ubuntu.com/24.04/ubuntu-24.04.5.1-desktop-amd64.iso.torrent",
-      "tags": ["ubuntu", "lts", "iso", "desktop"],
+      "tags": [
+        "ubuntu",
+        "lts",
+        "iso",
+        "desktop"
+      ],
       "needsSeeds": false
     },
     {
-      "id": "kiwix-wikipedia-en-top-100-2026-11",
-      "infoHash": "05d44bf8a9501c5043eea21dbc12707317923b86",
-      "title": "Wikipedia Top 100 for Kiwix",
-      "category": "Knowledge",
-      "sizeBytes": 364603062,
-      "description": "An offline ZIM collection of 100 essential English Wikipedia articles with images, suitable for reading in Kiwix without an internet connection.",
-      "license": "CC BY-SA 3.0; media licenses vary",
-      "sourceUrl": "https://library.kiwix.org/",
-      "magnetOrTorrentUrl": "https://download.kiwix.org/zim/wikipedia/wikipedia_en_100_full_2026-11.zim.torrent",
-      "tags": ["wikipedia", "kiwix", "offline", "zim"],
-      "needsSeeds": true
+      "id": "debian-13-8-0-amd64-netinst",
+      "infoHash": "e75a1a6b922815d64cfa9b8904208d3a85143495",
+      "title": "Debian 13.8 (x86_64 Netinst)",
+      "category": "Linux",
+      "sizeBytes": 794820608,
+      "description": "The universal operating system—official Debian 13 network installer ISO for 64-bit PCs and servers.",
+      "license": "DFSG / GPL and other FOSS licenses",
+      "sourceUrl": "https://www.debian.org/CD/torrent-cd/",
+      "magnetOrTorrentUrl": "https://cdimage.debian.org/debian-cd/current/amd64/bt-cd/debian-13.8.0-amd64-netinst.iso.torrent",
+      "tags": [
+        "debian",
+        "iso",
+        "x86_64",
+        "server",
+        "desktop"
+      ],
+      "needsSeeds": false
     },
     {
-      "id": "project-gutenberg-archive-2003",
-      "infoHash": "4e4b215168ed182642e9a961481ebd74c7937d13",
-      "title": "Project Gutenberg Archive 2003",
-      "category": "Literature",
-      "sizeBytes": 4139646976,
-      "description": "The first Project Gutenberg DVD, containing nearly all of its first 10,000 eBooks. Preserve and share this early public-domain library as an ISO image.",
-      "license": "Public domain in the US; Project Gutenberg terms",
-      "sourceUrl": "https://archive.org/details/projectgutenbergarchive2003",
-      "magnetOrTorrentUrl": "https://archive.org/download/projectgutenbergarchive2003/projectgutenbergarchive2003_archive.torrent",
-      "tags": ["gutenberg", "books", "public-domain", "iso"],
-      "needsSeeds": true
+      "id": "debian-13-8-0-arm64-netinst",
+      "infoHash": "44f71fbaab6c1d4293944613b83e93da21e7a92e",
+      "title": "Debian 13.8 (ARM64 / Apple Silicon VM)",
+      "category": "Linux",
+      "sizeBytes": 737456128,
+      "description": "Official Debian 13 ARM64 network installer ISO—ideal for native-speed Linux virtual machines on Apple Silicon Macs (UTM, OrbStack, Parallels).",
+      "license": "DFSG / GPL and other FOSS licenses",
+      "sourceUrl": "https://www.debian.org/CD/torrent-cd/",
+      "magnetOrTorrentUrl": "https://cdimage.debian.org/debian-cd/current/arm64/bt-cd/debian-13.8.0-arm64-netinst.iso.torrent",
+      "tags": [
+        "debian",
+        "arm64",
+        "apple-silicon",
+        "vm",
+        "iso"
+      ],
+      "needsSeeds": false
     },
     {
-      "id": "blender-big-buck-bunny-720p",
-      "infoHash": "0e876ce2a1a504f849ca72a5e2bc07347b3bc957",
-      "title": "Big Buck Bunny — 720p",
+      "id": "fedora-workstation-45-x86-64",
+      "infoHash": "a59398317beeeae3ab57039338a8811c86b892c7",
+      "title": "Fedora Workstation 45 (x86_64)",
+      "category": "Linux",
+      "sizeBytes": 2925093926,
+      "description": "Polished, cutting-edge GNOME desktop Linux distribution from the Fedora Project for 64-bit PCs and developer workstations.",
+      "license": "GPL and other FOSS licenses",
+      "sourceUrl": "https://torrent.fedoraproject.org/",
+      "magnetOrTorrentUrl": "https://torrent.fedoraproject.org/torrents/Fedora-Workstation-Live-x86_64-45.torrent",
+      "tags": [
+        "fedora",
+        "gnome",
+        "workstation",
+        "x86_64",
+        "iso"
+      ],
+      "needsSeeds": false
+    },
+    {
+      "id": "fedora-workstation-45-aarch64",
+      "infoHash": "599ec9ed30408675e49d471ce150355e69899aac",
+      "title": "Fedora Workstation 45 (ARM64 / Apple Silicon VM)",
+      "category": "Linux",
+      "sizeBytes": 2987101224,
+      "description": "Official ARM64 live image of Fedora Workstation 45—ready for high-performance virtual machines on Apple Silicon Macs and ARM boards.",
+      "license": "GPL and other FOSS licenses",
+      "sourceUrl": "https://torrent.fedoraproject.org/",
+      "magnetOrTorrentUrl": "https://torrent.fedoraproject.org/torrents/Fedora-Workstation-Live-aarch64-45.torrent",
+      "tags": [
+        "fedora",
+        "arm64",
+        "apple-silicon",
+        "vm",
+        "workstation"
+      ],
+      "needsSeeds": false
+    },
+    {
+      "id": "linux-mint-27-cinnamon",
+      "infoHash": "ded1f2c20a8d0ddf05714362dedae1cd0c383964",
+      "title": "Linux Mint 27 Cinnamon",
+      "category": "Linux",
+      "sizeBytes": 3322363904,
+      "description": "Beginner-friendly, rock-solid Ubuntu-based desktop Linux distribution featuring the clean, familiar Cinnamon desktop environment.",
+      "license": "GPL and other FOSS licenses",
+      "sourceUrl": "https://www.linuxmint.com/download.php",
+      "magnetOrTorrentUrl": "https://www.linuxmint.com/torrents/linuxmint-27-cinnamon-64bit.iso.torrent",
+      "tags": [
+        "mint",
+        "cinnamon",
+        "desktop",
+        "iso"
+      ],
+      "needsSeeds": false
+    },
+    {
+      "id": "kali-linux-2026-4-amd64",
+      "infoHash": "dc3219a05bf59ecb62d361b9d690cfff93a03efa",
+      "title": "Kali Linux 2026.4 Installer",
+      "category": "Linux",
+      "sizeBytes": 4912717824,
+      "description": "Debian-derived security auditing, penetration testing, and digital forensics distribution maintained by Offensive Security.",
+      "license": "GPL and other FOSS licenses",
+      "sourceUrl": "https://www.kali.org/get-kali/",
+      "magnetOrTorrentUrl": "https://cdimage.kali.org/current/kali-linux-2026.4-installer-amd64.iso.torrent",
+      "tags": [
+        "kali",
+        "security",
+        "forensics",
+        "iso"
+      ],
+      "needsSeeds": false
+    },
+    {
+      "id": "blender-big-buck-bunny",
+      "infoHash": "b63eaa9720ee797667ef58ea35ef7d81ab5d1c16",
+      "title": "Big Buck Bunny — Blender Open Movie",
       "category": "Open Movies",
-      "sizeBytes": 332243668,
-      "description": "The Blender Institute's open comedy about a gentle rabbit and three troublesome forest rodents, distributed as a 720p AVI with its original legal-torrent files.",
+      "sizeBytes": 441396871,
+      "description": "The Blender Institute's beloved open-source animated comedy about a gentle giant rabbit, complete with high-definition video files from the Internet Archive.",
       "license": "CC BY 3.0",
       "sourceUrl": "https://archive.org/details/BigBuckBunny_124",
-      "magnetOrTorrentUrl": "https://archive.org/download/BigBuckBunny_124/blender_foundation_-_big_buck_bunny_720p.torrent",
-      "tags": ["blender", "animation", "film", "creative-commons"],
-      "needsSeeds": true
+      "magnetOrTorrentUrl": "https://archive.org/download/BigBuckBunny_124/BigBuckBunny_124_archive.torrent",
+      "tags": [
+        "blender",
+        "animation",
+        "film",
+        "creative-commons"
+      ],
+      "needsSeeds": false
     },
     {
       "id": "blender-sintel-complete",
       "infoHash": "5301d943b64fa79bc6e1ab36fae18dec67995bfb",
       "title": "Sintel — Complete Archive",
       "category": "Open Movies",
-      "sizeBytes": 1808654383,
-      "description": "The Blender Foundation's fantasy short film, with 2K stereo and surround versions, a documentary, and related material from the complete Internet Archive bundle.",
+      "sizeBytes": 1808420870,
+      "description": "The Blender Foundation's acclaimed fantasy short film with 2K stereo and surround masters, making-of documentary, and related production materials.",
       "license": "CC BY 3.0",
       "sourceUrl": "https://archive.org/details/Sintel",
       "magnetOrTorrentUrl": "https://archive.org/download/Sintel/Sintel_archive.torrent",
-      "tags": ["blender", "animation", "film", "creative-commons"],
+      "tags": [
+        "blender",
+        "animation",
+        "film",
+        "2k",
+        "creative-commons"
+      ],
       "needsSeeds": true
     },
     {
-      "id": "pmc-open-access-subset",
-      "infoHash": "06d6badd7d1b0cfee00081c28fddd5e15e106165",
-      "title": "PubMed Central Open Access Subset",
-      "category": "Science",
-      "sizeBytes": 84144856912,
-      "description": "A large Academic Torrents mirror of biomedical and life-science articles from the NIH/NLM Open Access Subset, packaged as bulk text and XML archives for research.",
-      "license": "Creative Commons or similar; per-article terms",
-      "sourceUrl": "https://academictorrents.com/details/06d6badd7d1b0cfee00081c28fddd5e15e106165",
-      "magnetOrTorrentUrl": "https://academictorrents.com/download/06d6badd7d1b0cfee00081c28fddd5e15e106165.torrent",
-      "tags": ["pubmed", "research", "biomedicine", "open-access"],
+      "id": "blender-tears-of-steel",
+      "infoHash": "6017b98802e817efe25792f247dac599b10db96a",
+      "title": "Tears of Steel — Complete Archive",
+      "category": "Open Movies",
+      "sizeBytes": 3428843520,
+      "description": "The Blender Institute's live-action & VFX sci-fi short film set in Amsterdam, released freely under Creative Commons.",
+      "license": "CC BY 3.0",
+      "sourceUrl": "https://archive.org/details/Tears-of-Steel",
+      "magnetOrTorrentUrl": "https://archive.org/download/Tears-of-Steel/Tears-of-Steel_archive.torrent",
+      "tags": [
+        "blender",
+        "sci-fi",
+        "vfx",
+        "film",
+        "creative-commons"
+      ],
       "needsSeeds": true
+    },
+    {
+      "id": "blender-elephants-dream",
+      "infoHash": "acb47ba3958759fdf09f36eeb80fe51c45c1abc9",
+      "title": "Elephants Dream — Complete Archive",
+      "category": "Open Movies",
+      "sizeBytes": 28160557056,
+      "description": "The world's very first open-source animated movie (2006) by the Blender Foundation, complete with HD masters and production assets.",
+      "license": "CC BY 2.5",
+      "sourceUrl": "https://archive.org/details/ElephantsDream",
+      "magnetOrTorrentUrl": "https://archive.org/download/ElephantsDream/ElephantsDream_archive.torrent",
+      "tags": [
+        "blender",
+        "animation",
+        "film",
+        "open-movie",
+        "creative-commons"
+      ],
+      "needsSeeds": true
+    },
+    {
+      "id": "blender-cosmos-laundromat",
+      "infoHash": "e18c25b65d3fae31e163cf493d96bc11fea0c3e6",
+      "title": "Cosmos Laundromat: First Cycle",
+      "category": "Open Movies",
+      "sizeBytes": 277177974,
+      "description": "Blender Institute's surreal animated short following Franck the sheep on a desolate island—winner of the SIGGRAPH Jury's Choice Award.",
+      "license": "CC BY 4.0",
+      "sourceUrl": "https://archive.org/details/CosmosLaundromatFirstCycle",
+      "magnetOrTorrentUrl": "https://archive.org/download/CosmosLaundromatFirstCycle/CosmosLaundromatFirstCycle_archive.torrent",
+      "tags": [
+        "blender",
+        "animation",
+        "film",
+        "creative-commons"
+      ],
+      "needsSeeds": true
+    },
+    {
+      "id": "blender-spring",
+      "infoHash": "2ff4d6dcf744ba4e5bdeb5bc5e2daf11aa8c36d5",
+      "title": "Spring — Blender Open Movie",
+      "category": "Open Movies",
+      "sizeBytes": 166794583,
+      "description": "Poetic, wordless animated fantasy short by Blender Studio following a shepherd girl and her dog confronting ancient spirits of the seasons.",
+      "license": "CC BY 4.0",
+      "sourceUrl": "https://archive.org/details/spring_blenderopenmovie",
+      "magnetOrTorrentUrl": "https://archive.org/download/spring_blenderopenmovie/spring_blenderopenmovie_archive.torrent",
+      "tags": [
+        "blender",
+        "animation",
+        "film",
+        "creative-commons"
+      ],
+      "needsSeeds": true
+    },
+    {
+      "id": "nasa-apollo-11-16mm-film",
+      "infoHash": "3038dfdab9b6ac818c197523c2093ee43a8f5443",
+      "title": "NASA Apollo 11 — 16mm Onboard Film",
+      "category": "Open Movies",
+      "sizeBytes": 5515509760,
+      "description": "Authentic NASA 16mm onboard mission footage capturing the historic 1969 Apollo 11 lunar landing and return, preserved in the public domain.",
+      "license": "Public domain (US Government / NASA)",
+      "sourceUrl": "https://archive.org/details/Apollo1116mmOnboardFilm",
+      "magnetOrTorrentUrl": "https://archive.org/download/Apollo1116mmOnboardFilm/Apollo1116mmOnboardFilm_archive.torrent",
+      "tags": [
+        "nasa",
+        "apollo-11",
+        "space",
+        "history",
+        "public-domain"
+      ],
+      "needsSeeds": true
+    },
+    {
+      "id": "night-of-the-living-dead-1968",
+      "infoHash": "c71032c2ab19a50536b1c34cdd5cad08ff4ff452",
+      "title": "Night of the Living Dead (1968, 1080p)",
+      "category": "Open Movies",
+      "sizeBytes": 62423826432,
+      "description": "George A. Romero's landmark 1968 horror classic in high-definition archival transfers, freely available in the public domain on the Internet Archive.",
+      "license": "Public domain",
+      "sourceUrl": "https://archive.org/details/Night.Of.The.Living.Dead_1080p",
+      "magnetOrTorrentUrl": "https://archive.org/download/Night.Of.The.Living.Dead_1080p/Night.Of.The.Living.Dead_1080p_archive.torrent",
+      "tags": [
+        "film",
+        "classic",
+        "cinema",
+        "1080p",
+        "public-domain"
+      ],
+      "needsSeeds": true
+    },
+    {
+      "id": "musopen-classical-flac",
+      "infoHash": "35e7827097229af6ff382f4109c25333d4871fcf",
+      "title": "Musopen Classical Music Collection (FLAC)",
+      "category": "Audio",
+      "sizeBytes": 11177820160,
+      "description": "Lossless FLAC recordings of timeless classical works by Bach, Beethoven, Chopin, Mozart, and more—commissioned and released into the public domain by Musopen.",
+      "license": "Public domain (CC0 / PDM)",
+      "sourceUrl": "https://archive.org/details/MusopenCollectionAsFlac",
+      "magnetOrTorrentUrl": "https://archive.org/download/MusopenCollectionAsFlac/MusopenCollectionAsFlac_archive.torrent",
+      "tags": [
+        "music",
+        "classical",
+        "flac",
+        "lossless",
+        "musopen",
+        "public-domain"
+      ],
+      "needsSeeds": true
+    },
+    {
+      "id": "libreoffice-26-8-4-macos-arm64",
+      "infoHash": "a250d2ac4816bdcef016e006a787dc3ee2d818b7",
+      "title": "LibreOffice 26.8.4 (macOS Apple Silicon)",
+      "category": "Software",
+      "sizeBytes": 300784028,
+      "description": "The Document Foundation's free, open-source office suite (Writer, Calc, Impress, Draw) compiled natively for Apple Silicon Macs.",
+      "license": "Mozilla Public License 2.0 (MPL-2.0)",
+      "sourceUrl": "https://www.libreoffice.org/download/download-libreoffice/",
+      "magnetOrTorrentUrl": "https://download.documentfoundation.org/libreoffice/stable/26.8.4/mac/aarch64/LibreOffice_26.8.4_MacOS_aarch64.dmg.torrent",
+      "tags": [
+        "libreoffice",
+        "office",
+        "macos",
+        "apple-silicon",
+        "foss"
+      ],
+      "needsSeeds": false
     }
   ]
 }

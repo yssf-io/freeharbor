@@ -73,7 +73,13 @@ The app includes a native Settings scene, an About FreeHarbor window with GPLv2+
 
 ## Explore catalog
 
-Explore provides search, category and needs-seeds filters, and one-click downloads from a curated legal catalog. It first tries the remote JSON URL configured in Settings → Explore. If the URL is unavailable or invalid, it uses the seven verified entries in `Resources/catalog.json`, which also works offline and in direct `swift run` builds.
+Explore provides search, category and needs-seeds filters, and one-click downloads from a curated legal catalog. It first tries the remote JSON URL configured in Settings → Explore (`https://freeharbor.org/catalog.json` by default). If the URL is unavailable or invalid, it falls back to the verified entries bundled in `Resources/catalog.json`.
+
+To deterministically verify every entry in `Resources/catalog.json` (domain allowlist, live `sourceUrl`, real `.torrent` bencode SHA-1 `infoHash` & `sizeBytes`, and tracker/webseed liveness):
+
+```sh
+./Scripts/verify-catalog.py --verify Resources/catalog.json
+```
 
 The remote endpoint must return a document with this shape:
 

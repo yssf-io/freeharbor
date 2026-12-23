@@ -2,6 +2,8 @@
 .swiftpm/
 dist/
 DEPLOY.md
+__pycache__/
+*.pyc
 DerivedData/
 *.xcodeproj/xcuserdata/
 *.xcworkspace/xcuserdata/

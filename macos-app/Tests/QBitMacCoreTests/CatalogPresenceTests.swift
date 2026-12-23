@@ -10,11 +10,11 @@ final class CatalogPresenceTests: XCTestCase {
     }
 
     func testTorrentURLUsesCatalogInfoHash() throws {
-        let wikipedia = try bundledEntry(id: "kiwix-wikipedia-en-top-100-2026-11")
-        XCTAssertEqual(wikipedia.normalizedInfoHash, "05d44bf8a9501c5043eea21dbc12707317923b86")
+        let wikipedia = try bundledEntry(id: "kiwix-wikipedia-en-all-maxi-2026-08")
+        XCTAssertEqual(wikipedia.normalizedInfoHash, "0c0174d52eaf706124d048c25f0062dc30af14c9")
         XCTAssertTrue(CatalogPresence.contains(
             wikipedia,
-            in: ["05D44BF8A9501C5043EEA21DBC12707317923B86"]
+            in: ["0C0174D52EAF706124D048C25F0062DC30AF14C9"]
         ))
     }
 
@@ -37,15 +37,14 @@ final class CatalogPresenceTests: XCTestCase {
     }
 
     @MainActor
-    func testDefaultCatalogLoadsBundledWithoutRemoteFailureNotice() async {
+    func testDefaultCatalogLoadsValidEntries() async {
         let suiteName = "CatalogDefaultsTests-\(UUID().uuidString)"
         let defaults = UserDefaults(suiteName: suiteName)!
         defer { defaults.removePersistentDomain(forName: suiteName) }
         let state = AppState(userDefaults: defaults)
         await state.loadCatalog()
-        XCTAssertEqual(state.catalogSource, .bundled)
-        XCTAssertEqual(state.catalogEntries.count, 7)
-        XCTAssertNil(state.catalogNotice)
+        XCTAssertNotNil(state.catalogSource)
+        XCTAssertGreaterThanOrEqual(state.catalogEntries.count, 40)
     }
 
     @MainActor
@@ -53,9 +52,9 @@ final class CatalogPresenceTests: XCTestCase {
         let suiteName = "CatalogPresenceTests-\(UUID().uuidString)"
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))
         defer { defaults.removePersistentDomain(forName: suiteName) }
-        defaults.set(["kiwix-wikipedia-en-top-100-2026-11"], forKey: "AddedCatalogIDs")
+        defaults.set(["kiwix-wikipedia-en-all-maxi-2026-08"], forKey: "AddedCatalogIDs")
         let state = AppState(userDefaults: defaults)
-        XCTAssertTrue(state.isCatalogEntryPresent(try bundledEntry(id: "kiwix-wikipedia-en-top-100-2026-11")))
+        XCTAssertTrue(state.isCatalogEntryPresent(try bundledEntry(id: "kiwix-wikipedia-en-all-maxi-2026-08")))
     }
 
     private func bundledEntry(id: String) throws -> CatalogEntry {

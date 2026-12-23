@@ -169,13 +169,7 @@ public final class AppState: ObservableObject {
         let remoteURL = URL(string: catalogRemoteURLString) ?? CatalogService.defaultRemoteURL
         let service = CatalogService(remoteURL: remoteURL)
         do {
-            let result: CatalogLoadResult
-            if catalogRemoteURLString == CatalogService.defaultRemoteURL.absoluteString {
-                result = try service.loadBundledCatalog()
-            }
-            else {
-                result = try await service.loadCatalog()
-            }
+            let result = try await service.loadCatalog()
             guard generation == catalogGeneration else {
                 return
             }
