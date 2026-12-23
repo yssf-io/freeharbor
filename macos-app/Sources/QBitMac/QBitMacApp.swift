@@ -6,6 +6,10 @@ struct ExternalOpenEvent: Equatable {
     let urls: [URL]
 }
 
+enum AppWindowID {
+    static let main = "main-freeharbor"
+}
+
 @main
 struct QBitMacApp: App {
     @StateObject private var model = AppState()
@@ -14,13 +18,16 @@ struct QBitMacApp: App {
     @Environment(\.openWindow) private var openWindow
 
     var body: some Scene {
-        WindowGroup("FreeHarbor") {
+        WindowGroup("FreeHarbor", id: AppWindowID.main) {
             ContentView(openEvent: $openEvent)
                 .environmentObject(model)
                 .onAppear {
                     appDelegate.model = model
                     appDelegate.openURLsHandler = { urls in
                         openEvent = ExternalOpenEvent(urls: urls)
+                    }
+                    appDelegate.reopenMainWindowHandler = {
+                        openWindow(id: AppWindowID.main)
                     }
                     Task { await model.start() }
                 }
@@ -52,6 +59,7 @@ struct QBitMacApp: App {
 final class AppDelegate: NSObject, NSApplicationDelegate {
     var model: AppState?
     var openURLsHandler: (([URL]) -> Void)?
+    var reopenMainWindowHandler: (() -> Void)?
     private var isTerminating = false
 
     func applicationWillFinishLaunching(_ notification: Notification) {
@@ -69,10 +77,47 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func application(_ application: NSApplication, open urls: [URL]) {
         application.activate(ignoringOtherApps: true)
         openURLsHandler?(urls)
+        reopenMainWindowIfNeeded(in: application)
+    }
+
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        if let miniaturized = mainWindows(in: sender).first(where: \.isMiniaturized) {
+            miniaturized.deminiaturize(nil)
+            miniaturized.makeKeyAndOrderFront(nil)
+            sender.activate(ignoringOtherApps: true)
+            return false
+        }
+        if !flag || !hasVisibleMainWindow(in: sender) {
+            reopenMainWindowHandler?()
+            sender.activate(ignoringOtherApps: true)
+            return false
+        }
+        return true
     }
 
     func applicationShouldOpenUntitledFile(_ sender: NSApplication) -> Bool {
-        !sender.windows.contains { $0.isVisible && $0.canBecomeMain }
+        !hasVisibleMainWindow(in: sender)
+    }
+
+    private func mainWindows(in application: NSApplication) -> [NSWindow] {
+        application.windows.filter { window in
+            window.identifier?.rawValue.hasPrefix(AppWindowID.main) == true
+        }
+    }
+
+    private func hasVisibleMainWindow(in application: NSApplication) -> Bool {
+        mainWindows(in: application).contains { $0.isVisible && $0.canBecomeMain }
+    }
+
+    private func reopenMainWindowIfNeeded(in application: NSApplication) {
+        if let miniaturized = mainWindows(in: application).first(where: \.isMiniaturized) {
+            miniaturized.deminiaturize(nil)
+            miniaturized.makeKeyAndOrderFront(nil)
+            return
+        }
+        if !hasVisibleMainWindow(in: application) {
+            reopenMainWindowHandler?()
+        }
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {

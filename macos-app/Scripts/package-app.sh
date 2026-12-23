@@ -6,8 +6,10 @@ ROOT_DIR=$(dirname "$SCRIPT_DIR")
 CONFIGURATION=${1:-debug}
 
 cd "$ROOT_DIR"
-swift build -c "$CONFIGURATION"
-BIN_DIR=$(swift build -c "$CONFIGURATION" --show-bin-path)
+SDK_VERSION=$(xcrun --show-sdk-version)
+SWIFT_LINK_FLAGS="-Xlinker -platform_version -Xlinker macos -Xlinker 14.0 -Xlinker $SDK_VERSION"
+swift build -c "$CONFIGURATION" $SWIFT_LINK_FLAGS
+BIN_DIR=$(swift build -c "$CONFIGURATION" $SWIFT_LINK_FLAGS --show-bin-path)
 APP_DIR="$ROOT_DIR/.build/FreeHarbor.app"
 
 rm -rf "$APP_DIR"

@@ -133,6 +133,11 @@ QT_TLS_SRC="$QT_PLUGINS_SRC/tls"
 ICON_SRC="$MACOS_APP_DIR/Resources/AppIcon.icns"
 [ -f "$ICON_SRC" ] || die "AppIcon.icns not found at $ICON_SRC. Run ./Scripts/generate-icon.swift first."
 
+DMG_BG_SRC="$MACOS_APP_DIR/Resources/DMGBackground.tiff"
+if [ ! -f "$DMG_BG_SRC" ]; then
+    swift "$SCRIPT_DIR/generate-dmg-background.swift" "$DMG_BG_SRC"
+fi
+
 APP_DIR="$DIST_DIR/FreeHarbor.app"
 DMG_PATH="$DIST_DIR/FreeHarbor-arm64.dmg"
 ENGINE_DIR="$APP_DIR/Contents/Resources/engine"
@@ -145,8 +150,17 @@ ENGINE_TLS_DIR="$ENGINE_DIR/plugins/tls"
 # ---------------------------------------------------------------------------
 log "Step 1/5: Building FreeHarbor (Release, arm64)"
 cd "$MACOS_APP_DIR"
-swift build -c release --arch arm64
-BIN_DIR="$(swift build -c release --arch arm64 --show-bin-path)"
+SDK_VERSION="$(xcrun --show-sdk-version)"
+SWIFT_BUILD_ARGS=(
+    -c release
+    --arch arm64
+    -Xlinker -platform_version
+    -Xlinker macos
+    -Xlinker 14.0
+    -Xlinker "$SDK_VERSION"
+)
+swift build "${SWIFT_BUILD_ARGS[@]}"
+BIN_DIR="$(swift build "${SWIFT_BUILD_ARGS[@]}" --show-bin-path)"
 FREEHARBOR_BIN_SRC="$BIN_DIR/FreeHarbor"
 [ -x "$FREEHARBOR_BIN_SRC" ] || die "Built FreeHarbor executable not found at: $FREEHARBOR_BIN_SRC"
 
@@ -164,12 +178,17 @@ cp "$MACOS_APP_DIR/Resources/Info.plist" "$APP_DIR/Contents/Info.plist"
 cp "$MACOS_APP_DIR/Resources/catalog.json" "$APP_DIR/Contents/Resources/catalog.json"
 cp "$ICON_SRC" "$APP_DIR/Contents/Resources/AppIcon.icns"
 
-# Verify arm64 architecture on both main app and engine binary
+# Verify arm64 architecture and linked SDK version (ensures modern macOS UI/Liquid Glass)
 if ! lipo -archs "$APP_DIR/Contents/MacOS/FreeHarbor" | grep -qw "arm64"; then
     die "FreeHarbor binary is not arm64."
 fi
 if ! lipo -archs "$ENGINE_SRC" | grep -qw "arm64"; then
     die "qbittorrent-nox binary at $ENGINE_SRC is not arm64."
+fi
+LINKED_SDK="$(vtool -show-build "$APP_DIR/Contents/MacOS/FreeHarbor" | awk '$1 == "sdk" { print $2; exit }')"
+echo "FreeHarbor linked against macOS SDK $LINKED_SDK (minos 14.0)."
+if [ "$LINKED_SDK" != "$SDK_VERSION" ]; then
+    die "Expected FreeHarbor LC_BUILD_VERSION sdk $SDK_VERSION, got ${LINKED_SDK:-unknown}"
 fi
 
 # ---------------------------------------------------------------------------
@@ -521,23 +540,95 @@ touch "$APP_DIR"
 # ---------------------------------------------------------------------------
 # Step 5: Create DMG & Optional Notarization
 # ---------------------------------------------------------------------------
-log "Step 5/5: Creating $DMG_PATH"
+log "Step 5/5: Creating styled $DMG_PATH"
 
-DMG_STAGE="$(mktemp -d "${TMPDIR:-/tmp}/freeharbor-dmg.XXXXXX")"
+DMG_WORK="$(mktemp -d "${TMPDIR:-/tmp}/freeharbor-dmg.XXXXXX")"
+DMG_STAGE="$DMG_WORK/stage"
+RW_DMG="$DMG_WORK/FreeHarbor-rw.dmg"
+ATTACHED_DEV=""
+
 cleanup() {
-    rm -rf "$DMG_STAGE"
+    if [ -n "$ATTACHED_DEV" ]; then
+        hdiutil detach "$ATTACHED_DEV" -quiet >/dev/null 2>&1 || hdiutil detach "$ATTACHED_DEV" -force -quiet >/dev/null 2>&1 || true
+    fi
+    rm -rf "$DMG_WORK"
 }
 trap cleanup EXIT
 
+mkdir -p "$DMG_STAGE/.background"
 ditto "$APP_DIR" "$DMG_STAGE/FreeHarbor.app"
 ln -s /Applications "$DMG_STAGE/Applications"
+cp "$DMG_BG_SRC" "$DMG_STAGE/.background/background.tiff"
+
+STAGE_MB="$(du -sm "$DMG_STAGE" | awk '{print $1}')"
+DMG_SIZE_MB=$((STAGE_MB + 40))
 
 hdiutil create \
     -volname "FreeHarbor" \
     -srcfolder "$DMG_STAGE" \
     -ov \
+    -format UDRW \
+    -size "${DMG_SIZE_MB}m" \
+    "$RW_DMG"
+
+ATTACH_OUT="$(hdiutil attach -readwrite -noverify -noautoopen "$RW_DMG")"
+ATTACHED_DEV="$(printf '%s\n' "$ATTACH_OUT" | awk '$1 ~ /^\/dev\/disk/ { print $1; exit }')"
+MOUNT_POINT="$(printf '%s\n' "$ATTACH_OUT" | awk -F'\t' 'NF >= 3 && $3 != "" { print $3; exit }')"
+[ -n "$ATTACHED_DEV" ] && [ -d "$MOUNT_POINT" ] || die "Failed to attach writable DMG for Finder layout."
+
+MOUNT_VOL_NAME="$(basename "$MOUNT_POINT")"
+
+# Copy custom volume icon onto the mounted image and set the custom-icon attribute
+cp "$ICON_SRC" "$MOUNT_POINT/.VolumeIcon.icns"
+SETFILE_BIN="$(xcrun -f SetFile 2>/dev/null || true)"
+if [ -n "$SETFILE_BIN" ] && [ -x "$SETFILE_BIN" ]; then
+    "$SETFILE_BIN" -a C "$MOUNT_POINT" || true
+    "$SETFILE_BIN" -a V "$MOUNT_POINT/.VolumeIcon.icns" || true
+fi
+
+# Configure Finder drag-to-Applications window layout (640x400 canvas + ~28pt title bar)
+if osascript - "$MOUNT_VOL_NAME" <<'APPLESCRIPT'
+on run argv
+    set volName to item 1 of argv
+    tell application "Finder"
+        tell disk volName
+            open
+            set current view of container window to icon view
+            set toolbar visible of container window to false
+            set statusbar visible of container window to false
+            set the bounds of container window to {160, 140, 800, 568}
+            set viewOptions to the icon view options of container window
+            set arrangement of viewOptions to not arranged
+            set icon size of viewOptions to 112
+            set text size of viewOptions to 13
+            set background picture of viewOptions to file ".background:background.tiff"
+            set position of item "FreeHarbor.app" of container window to {175, 182}
+            set position of item "Applications" of container window to {465, 182}
+            close
+            open
+            update without registering applications
+            delay 2
+            close
+        end tell
+    end tell
+end run
+APPLESCRIPT
+then
+    echo "Applied Finder DMG window layout (.DS_Store)."
+else
+    echo "Warning: Could not configure Finder DMG layout via AppleScript (headless or Automation denied); continuing with standard DMG." >&2
+fi
+
+rm -rf "$MOUNT_POINT/.fseventsd" 2>/dev/null || true
+sync
+hdiutil detach "$ATTACHED_DEV" -quiet || hdiutil detach "$ATTACHED_DEV" -force -quiet
+ATTACHED_DEV=""
+
+hdiutil convert "$RW_DMG" \
     -format UDZO \
-    "$DMG_PATH"
+    -imagekey zlib-level=9 \
+    -ov \
+    -o "$DMG_PATH"
 
 if [ "$SIGN_MODE" = "developer-id" ]; then
     echo "Signing DMG with Developer ID..."

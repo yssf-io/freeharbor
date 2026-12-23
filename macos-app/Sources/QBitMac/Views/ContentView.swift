@@ -61,7 +61,6 @@ struct ContentView: View {
         }
         .navigationSplitViewStyle(.balanced)
         .frame(minWidth: 860, minHeight: 540)
-        .background(Color(nsColor: .windowBackgroundColor))
         .sheet(item: $addRequest, onDismiss: {
             if !queuedAddRequests.isEmpty {
                 addRequest = queuedAddRequests.removeFirst()
@@ -104,6 +103,12 @@ struct ContentView: View {
         }
         .onChange(of: sidebarSelection) { _, _ in
             selectedHash = nil
+        }
+        .onAppear {
+            if let openEvent {
+                handleExternalURLs(openEvent.urls)
+                self.openEvent = nil
+            }
         }
         .onChange(of: openEvent) { _, event in
             guard let event else {
